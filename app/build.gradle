@@ -10,13 +10,23 @@ android {
         applicationId "com.ksp.akontaabu"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("adwuma-release.keystore")
+            storePassword System.getenv("KEYSTORE_PASSWORD") ?: "Adwuma2026!"
+            keyAlias "adwuma_key"
+            keyPassword System.getenv("KEYSTORE_PASSWORD") ?: "Adwuma2026!"
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig signingConfigs.release
         }
     }
     compileOptions {
