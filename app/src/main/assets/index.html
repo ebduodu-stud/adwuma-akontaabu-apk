@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adwuma ho Akontaabu | Business Expense & Sales Tracker</title>
+
+  <!-- PWA & Mobile Home Screen Meta Tags -->
+  <meta name="application-name" content="Adwuma ho Akontaabu" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Akontaabu" />
+  <meta name="description" content="Daily & Monthly GH₵ Business Expense and Sales Ledger for Kooko, Waakye, Jollof & Fried Rice." />
+  <link id="pwa-manifest-link" rel="manifest" href="" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
+  <link id="favicon-link" rel="icon" type="image/svg+xml" href="" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display for traditional ledger feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Chart.js for Monthly Overview charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              emerald: '#065f46',
+              emeraldLight: '#047857',
+              emeraldSoft: '#ecfdf5',
+              amber: '#d97706',
+              amberLight: '#f59e0b',
+              amberSoft: '#fffbeb',
+              bg: '#f8fafc',
+              border: '#e2e8f0',
+              terracotta: '#b84a27',
+              terracottaSoft: '#fef2f2',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ledger-double-border {
+      border-bottom: 3px double #cbd5e1;
+    }
+    /* Hide number input spinners for clean mobile typing */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-24 md:bottom-6 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-2 sm:px-0"></div>
+
+  <!-- PWA Install App / Fa Sie Phone So Modal -->
+  <div id="install-modal" class="fixed inset-0 bg-slate-900/65 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-brand-emerald text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 font-serif font-bold text-lg flex items-center justify-center shadow-xs">
+            GH₵
+          </div>
+          <div>
+            <h3 class="text-lg font-serif font-bold">Install App • Fa Sie Phone So</h3>
+            <p class="text-xs text-emerald-100">Use Adwuma ho Akontaabu like a real mobile app</p>
+          </div>
+        </div>
+        <button onclick="closeInstallModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4 text-sm text-slate-700">
+        <!-- Native One-Tap Install Box (Shown when beforeinstallprompt is available) -->
+        <div id="native-install-box" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-mobile-screen-button text-brand-emerald text-xl mt-0.5"></i>
+            <div class="flex-1">
+              <p class="font-bold text-slate-900">Ready for 1-Tap Installation!</p>
+              <p class="text-xs text-slate-600 mt-0.5">Add <strong>Adwuma ho Akontaabu</strong> directly to your home screen for full-screen access and offline use.</p>
+              <button type="button" onclick="triggerNativeInstall()" class="mt-3 w-full py-2.5 px-4 rounded-xl bg-brand-emerald hover:bg-brand-emeraldLight text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-download"></i>
+                <span>Install Now (Fa Sie Home Screen So)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Already Installed Banner -->
+        <div id="already-installed-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs font-semibold text-amber-900 flex items-center gap-2.5">
+          <i class="fa-solid fa-circle-check text-brand-emerald text-base"></i>
+          <span>App is already running in installed standalone mode!</span>
+        </div>
+
+        <!-- Step-by-Step Platform Instructions -->
+        <div class="space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Manual Home Screen Setup Guide</p>
+
+          <!-- Android Chrome -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 flex items-center gap-2 text-xs sm:text-sm">
+              <i class="fa-brands fa-android text-emerald-600 text-base"></i> Android (Chrome)
+            </p>
+            <ol class="list-decimal list-inside text-xs text-slate-600 mt-1.5 space-y-1">
+              <li>Tap the <strong>three dots menu (⋮)</strong> in the top-right corner of Chrome.</li>
+              <li>Tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</li>
+              <li>Confirm by tapping <strong>Install</strong>.</li>
+            </ol>
+          </div>
+
+          <!-- iPhone / iPad Safari -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 flex items-center gap-2 text-xs sm:text-sm">
+              <i class="fa-brands fa-apple text-slate-800 text-base"></i> iPhone / iPad (Safari)
+            </p>
+            <ol class="list-decimal list-inside text-xs text-slate-600 mt-1.5 space-y-1">
+              <li>Tap the <strong>Share icon (<i class="fa-solid fa-arrow-up-from-bracket"></i>)</strong> at the bottom of Safari.</li>
+              <li>Scroll down and tap <strong>"Add to Home Screen"</strong>.</li>
+              <li>Tap <strong>Add</strong> in the top-right corner.</li>
+            </ol>
+          </div>
+
+          <!-- Desktop Chrome / Edge -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 flex items-center gap-2 text-xs sm:text-sm">
+              <i class="fa-solid fa-laptop text-amber-700 text-sm"></i> Computer (Chrome / Edge)
+            </p>
+            <p class="text-xs text-slate-600 mt-1">
+              Click the <strong>Install icon (<i class="fa-solid fa-display"></i>)</strong> on the right side of the browser address bar, or open browser menu &rarr; <strong>Install Adwuma ho Akontaabu</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="text-[11px] text-slate-500 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-brand-emerald"></i>
+          <span>All your entries save automatically on your device and work offline.</span>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button onclick="closeInstallModal()" class="px-5 py-2 rounded-xl bg-slate-800 text-white font-semibold text-xs sm:text-sm hover:bg-slate-700 transition">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+        </div>
+        <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Confirm Action</h3>
+      </div>
+      <p id="confirm-message" class="text-sm text-slate-600 mb-6 leading-relaxed">Are you sure you want to proceed?</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+          Cancel
+        </button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700 transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Itemized Receipt / Breakdown Modal -->
+  <div id="detail-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-brand-emerald text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Akontaabu Nkyerɛkyerɛmu • Daily Receipt</span>
+          <h3 id="detail-modal-date" class="text-xl font-serif font-bold mt-0.5">December 9, 2026</h3>
+        </div>
+        <button onclick="closeDetailModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="detail-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-6 text-sm">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+        <button onclick="window.print()" class="text-brand-emerald font-semibold text-sm hover:underline flex items-center gap-2">
+          <i class="fa-solid fa-print"></i> Print Page
+        </button>
+        <button onclick="closeDetailModal()" class="px-5 py-2 rounded-xl bg-brand-emerald text-white font-semibold text-sm hover:bg-brand-emeraldLight transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for JSON Import -->
+  <input type="file" id="json-import-input" accept=".json" class="hidden" onchange="handleJSONImport(event)" />
+
+  <!-- Top Header -->
+  <header class="bg-brand-emerald text-white shadow-md no-print sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-amber-500/20 border border-amber-300/40 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-book-open text-xl sm:text-2xl text-amber-300"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight">Adwuma ho Akontaabu</h1>
+              <span class="text-xs bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full font-bold">GH₵ Ledger</span>
+            </div>
+            <p class="text-xs text-emerald-100 mt-0.5">Kooko • Waakye • Jollof & Fried Rice — Daily & Monthly Business Book</p>
+          </div>
+        </div>
+
+        <!-- Header Utility Controls -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="install-app-header-btn" onclick="handleInstallButtonClick()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-xs transition cursor-pointer" title="Install App on Phone or Computer">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>Install App <span class="hidden sm:inline">• Fa Sie Phone So</span></span>
+          </button>
+          <button id="lang-toggle-btn" onclick="toggleLanguageMode()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold flex items-center gap-1.5 transition" title="Toggle Bilingual Labels">
+            <i class="fa-solid fa-language text-amber-300"></i>
+            <span id="lang-mode-label">Twi + English</span>
+          </button>
+          <button onclick="exportToCSV()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold flex items-center gap-1.5 transition" title="Export Spreadsheet CSV">
+            <i class="fa-solid fa-file-csv text-amber-300"></i>
+            <span>CSV</span>
+          </button>
+          <button onclick="exportToJSON()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold flex items-center gap-1.5 transition" title="Backup Data as JSON">
+            <i class="fa-solid fa-download text-emerald-200"></i>
+            <span class="hidden sm:inline">Backup</span>
+          </button>
+          <button onclick="document.getElementById('json-import-input').click()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold flex items-center gap-1.5 transition" title="Restore Data from JSON">
+            <i class="fa-solid fa-upload text-emerald-200"></i>
+            <span class="hidden sm:inline">Restore</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Top Navigation Bar -->
+    <nav class="hidden md:block bg-emerald-900/70 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex gap-2 py-2">
+        <button onclick="switchTab('overview')" id="tab-btn-overview" class="desktop-nav-tab flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Monthly Overview <span class="font-normal opacity-80">(Bosome Yi)</span></span>
+        </button>
+        <button onclick="switchTab('expenses')" id="tab-btn-expenses" class="desktop-nav-tab flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          <i class="fa-solid fa-receipt"></i>
+          <span>Record Expenses <span class="font-normal opacity-80">(Ɛka a Yɛbɔe)</span></span>
+        </button>
+        <button onclick="switchTab('sales')" id="tab-btn-sales" class="desktop-nav-tab flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          <i class="fa-solid fa-coins"></i>
+          <span>Record Sales <span class="font-normal opacity-80">(Sika a Yɛatɔn)</span></span>
+        </button>
+        <button onclick="switchTab('ledger')" id="tab-btn-ledger" class="desktop-nav-tab flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition">
+          <i class="fa-solid fa-scale-balanced"></i>
+          <span>Daily Summary & Ledger <span class="font-normal opacity-80">(Mfaso / Ka)</span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-40 no-print">
+    <div class="grid grid-cols-4 py-1.5 px-1">
+      <button onclick="switchTab('overview')" id="mob-tab-overview" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i class="fa-solid fa-chart-pie text-base mb-0.5"></i>
+        <span>Overview</span>
+      </button>
+      <button onclick="switchTab('expenses')" id="mob-tab-expenses" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i class="fa-solid fa-receipt text-base mb-0.5"></i>
+        <span>Ɛka (Exp)</span>
+      </button>
+      <button onclick="switchTab('sales')" id="mob-tab-sales" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i class="fa-solid fa-coins text-base mb-0.5"></i>
+        <span>Sales</span>
+      </button>
+      <button onclick="switchTab('ledger')" id="mob-tab-ledger" class="mob-nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i class="fa-solid fa-scale-balanced text-base mb-0.5"></i>
+        <span>Ledger</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: MONTHLY OVERVIEW (Bosome Yi Akontaabu)                         -->
+    <!-- ===================================================================== -->
+    <section id="view-overview" class="space-y-6">
+      <!-- Filter & Quick Action Bar -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900">Bosome Yi Akontaabu <span class="text-base font-sans font-normal text-slate-500">• Monthly Overview</span></h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Summary of sales revenue, ingredients & staff expenses, customer credit, and net profit/loss.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200">
+            <i class="fa-regular fa-calendar text-brand-emerald"></i>
+            <label for="overview-month-select" class="text-xs font-bold text-slate-500 uppercase">Bosome:</label>
+            <select id="overview-month-select" onchange="renderOverview()" class="bg-transparent text-sm font-bold text-slate-900 focus:outline-none cursor-pointer">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <button onclick="switchTab('expenses')" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-xs cursor-pointer">
+            <i class="fa-solid fa-plus"></i> Record Expense
+          </button>
+          <button onclick="switchTab('sales')" class="px-4 py-2.5 rounded-xl bg-brand-emerald hover:bg-brand-emeraldLight text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-xs cursor-pointer">
+            <i class="fa-solid fa-plus"></i> Record Sale
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Summary KPI Cards -->
+      <div cla
