@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Adwuma ho Akontaabu</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f4f6f5;color:#1b2621;padding-bottom:76px;touch-action:manipulation}
+header{background:#14532d;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:18px;font-weight:700}
+header span{font-size:12px;background:#166534;padding:4px 8px;border-radius:12px}
+.container{padding:14px;max-width:600px;margin:auto}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h2{font-size:15px;margin-bottom:10px;color:#14532d;display:flex;justify-content:space-between;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px}
+.stat.exp{background:#fef2f2;border-color:#fecaca}
+.stat.net{background:#eff6ff;border-color:#bfdbfe;grid-column:span 2}
+.stat small{font-size:11px;color:#4b5563;display:block}
+.stat strong{font-size:18px;display:block;margin-top:2px}
+label{display:block;font-size:12px;font-weight:600;margin:10px 0 4px;color:#374151}
+input,select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;background:#fff}
+.row{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 14px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.btn-primary{background:#15803d;color:#fff;width:100%;margin-top:12px}
+.btn-sec{background:#e5e7eb;color:#1f2937;white-space:nowrap}
+.btn-danger{background:#dc2626;color:#fff;padding:6px 10px;min-height:32px;font-size:12px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f3f4f6}
+.item:last-child{border-bottom:none}
+.item-info strong{display:block;font-size:14px}
+.item-info small{font-size:12px;color:#6b7280}
+.amt-in{color:#15803d;font-weight:700}
+.amt-out{color:#dc2626;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;display:grid;grid-template-columns:repeat(4,1fr);z-index:20}
+nav button{background:none;border:none;padding:10px 4px;font-size:11px;font-weight:600;color:#6b7280;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px}
+nav button.active{color:#15803d;background:#f0fdf4;border-top:2px solid #15803d}
+.view{display:none}.view.active{display:block}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:50;display:none}
+.bar-wrap{margin-top:8px}.bar-row{margin-bottom:8px;font-size:12px}
+.bar-bg{background:#e5e7eb;height:10px;border-radius:5px;overflow:hidden;margin-top:3px}
+.bar-fill{height:100%;background:#15803d}
+</style>
+</head>
+<body>
+<header>
+  <h1>Adwuma ho Akontaabu</h1>
+  <span id="hdrDate">GH₵ Ledger</span>
+</header>
+<div id="toast" class="toast"></div>
+
+<div class="container">
+  <!-- VIEW 1: OVERVIEW -->
+  <div id="v-overview" class="view active">
+    <div class="card">
+      <h2>Monthly Summary <input type="month" id="filterMonth" style="width:auto;padding:6px;font-size:13px"></h2>
+      <div class="grid2">
+        <div class="stat"><small>Total Sales</small><strong id="sumSales">GH₵ 0.00</strong></div>
+        <div class="stat exp"><small>Total Expenses</small><strong id="sumExp">GH₵ 0.00</strong></div>
+        <div class="stat net"><small>Net Profit / Balance</small><strong id="sumNet">GH₵ 0.00</strong></div>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="stat"><small>Cash In Hand</small><strong id="sumCash">GH₵ 0.00</strong></div>
+        <div class="stat"><small>MoMo Total</small><strong id="sumMomo">GH₵ 0.00</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Sales by Food Line</h2>
+      <div id="catBars" class="bar-wrap"></div>
+    </div>
+    <div class="card">
+      <h2>Data Backup</h2>
+      <div class="row">
+        <button class="btn btn-sec" style="flex:1" onclick="exportText()">Copy Summary</button>
+        <button class="btn btn-danger" style="padding:12px" onclick="confirmClear()">Reset All</button>
+      </div>
+      <textarea id="exportBox" style="width:100%;height:70px;margin-top:8px;display:none;font-size:12px;padding:8px;border-radius:8px;border:1px solid #d1d5db"></textarea>
+    </div>
+  </div>
+
+  <!-- VIEW 2: SALES -->
+  <div id="v-sales" class="view">
+    <div class="card">
+      <h2>Record Sale</h2>
+      <label>Date</label>
+      <div class="row">
+        <input type="date" id="sDate">
+        <button type="button" class="btn btn-sec" onclick="setToday('sDate')">Today (Ɛnnɛ)</button>
+      </div>
+      <label>Food Category</label>
+      <select id="sCat">
+        <option value="Kooko">Kooko</option>
+        <option value="Waakye">Waakye</option>
+        <option value="Jollof & Fried Rice">Jollof & Fried Rice</option>
+        <option value="Other">Other</option>
+      </select>
+      <label>Attendant</label>
+      <select id="sAtt">
+        <option value="Freda">Freda</option>
+        <option value="Cee">Cee</option>
+        <option value="Vida">Vida</option>
+        <option value="Owner">Owner</option>
+      </select>
+      <label>Payment Channel</label>
+      <select id="sPay">
+        <option value="Cash">Cash</option>
+        <option value="MoMo">MoMo</option>
+      </select>
+      <label>Amount (GH₵)</label>
+      <input type="number" id="sAmt" step="0.01" placeholder="0.00" inputmode="decimal">
+      <button type="button" class="btn btn-primary" onclick="addEntry('sale')">Save Sale</button>
+    </div>
+  </div>
+
+  <!-- VIEW 3: EXPENSES -->
+  <div id="v-exp" class="view">
+    <div class="card">
+      <h2>Record Expense</h2>
+      <label>Date</label>
+      <div class="row">
+        <input type="date" id="eDate">
+        <button type="button" class="btn btn-sec" onclick="setToday('eDate')">Today (Ɛnnɛ)</button>
+      </div>
+      <label>Line / Category</label>
+      <select id="eCat">
+        <option value="Kooko">Kooko</option>
+        <option value="Waakye">Waakye</option>
+        <option value="Jollof & Fried Rice">Jollof & Fried Rice</option>
+        <option value="Ingredients / Stock">Ingredients / Stock</option>
+        <option value="Staff Outlay">Staff Outlay</option>
+        <option value="Transport / Fuel">Transport / Fuel</option>
+        <option value="Other">Other</option>
+      </select>
+      <label>Item / Note</label>
+      <input type="text" id="eNote" placeholder="e.g. Gari, Nkosua, Brodo, Charcoal">
+      <label>Paid Via</label>
+      <select id="ePay">
+        <option value="Cash">Cash</option>
+        <option value="MoMo">MoMo</option>
+      </select>
+      <label>Amount (GH₵)</label>
+      <input type="number" id="eAmt" step="0.01" placeholder="0.00" inputmode="decimal">
+      <button type="button" class="btn btn-primary" onclick="addEntry('expense')">Save Expense</button>
+    </div>
+  </div>
+
+  <!-- VIEW 4: DAILY INSPECTOR -->
+  <div id="v-daily" class="view">
+    <div class="card">
+      <h2>Daily P&L Inspector</h2>
+      <div class="row">
+        <input type="date" id="dDate" onchange="render()">
+        <button type="button" class="btn btn-sec" onclick="setToday('dDate');render()">Today (Ɛnnɛ)</button>
+      </div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="stat"><small>Day Sales</small><strong id="daySales">GH₵ 0.00</strong></div>
+        <div class="stat exp"><small>Day Expenses</small><strong id="dayExp">GH₵ 0.00</strong></div>
+        <div class="stat net"><small>Day Net Profit</small><strong id="dayNet">GH₵ 0.00</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Transactions on Selected Date</h2>
+      <div id="txList"></div>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <button type="button" class="active" onclick="switchTab('overview',this)">Overview</button>
+  <button type="button" onclick="switchTab('sales',this)">+ Sale</button>
+  <button type="button" onclick="switchTab('exp',this)">+ Expense</button>
+  <button type="button" onclick="switchTab('daily',this)">Daily P&L</button>
+</nav>
+
+<script>
+var KEY = 'adwuma_akontaabu_v1';
+var entries = [];
+try { entries = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) { entries = []; }
+
+function todayStr() {
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function setToday(id) { document.getElementById(id).value = todayStr(); }
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(function(){ t.style.display = 'none'; }, 2200);
+}
+function saveStore() {
+  try { localStorage.setItem(KEY, JSON.stringify(entries)); } catch(e) {}
+}
+function switchTab(name, btn) {
+  var views = document.querySelectorAll('.view');
+  for (var i=0; i<views.length; i++) views[i].classList.remove('active');
+  var btns = document.querySelectorAll('nav button');
+  for (var j=0; j<btns.length; j++) btns[j].classList.remove('active');
+  document.getElementById('v-' + name).classList.add('active');
+  btn.classList.add('active');
+  render();
+}
+function addEntry(type) {
+  var isSale = type === 'sale';
+  var date = document.getElementById(isSale ? 'sDate' : 'eDate').value || todayStr();
+  var cat = document.getElementById(isSale ? 'sCat' : 'eCat').value;
+  var pay = document.getElementById(isSale ? 'sPay' : 'ePay').value;
+  var amt = parseFloat(document.getElementById(isSale ? 'sAmt' : 'eAmt').value);
+  var detail = isSale ? document.getElementById('sAtt').value : (document.getElementById('eNote').value.trim() || cat);
+  if (!amt || amt <= 0) { showToast('Enter a valid amount'); return; }
+  entries.unshift({ id: Date.now(), type: type, date: date, cat: cat, pay: pay, detail: detail, amt: amt });
+  saveStore();
+  document.getElementById(isSale ? 'sAmt' : 'eAmt').value = '';
+  if (!isSale) document.getElementById('eNote').value = '';
+  showToast(isSale ? 'Sale saved!' : 'Expense saved!');
+  render();
+}
+function delEntry(id) {
+  entries = entries.filter(function(x){ return x.id !== id; });
+  saveStore();
+  showToast('Entry deleted');
+  render();
+}
+function fmt(n) { return 'GH₵ ' + n.toFixed(2); }
+function render() {
+  var m = document.getElementById('filterMonth').value;
+  var d = document.getElementById('dDate').value;
+  var mSales = 0, mExp = 0, cash = 0, momo = 0, cats = {};
+  var dSales = 0, dExp = 0, listHtml = '';
+
+  for (var i=0; i<entries.length; i++) {
+    var x = entries[i];
+    if (x.date.indexOf(m) === 0) {
+      if (x.type === 'sale') {
+        mSales += x.amt;
+        cats[x.cat] = (cats[x.cat] || 0) + x.amt;
+        if (x.pay === 'Cash') cash += x.amt; else momo += x.amt;
+      } else {
+        mExp += x.amt;
+        if (x.pay === 'Cash') cash -= x.amt; else momo -= x.amt;
+      }
+    }
+    if (x.date === d) {
+      if (x.type === 'sale') dSales += x.amt; else dExp += x.amt;
+      listHtml += '<div class="item"><div class="item-info"><strong>' + x.cat + ' (' + x.detail + ')</strong><small>' + x.pay + ' • ' + x.date + '</small></div>' +
+        '<div class="row"><span class="' + (x.type==='sale'?'amt-in':'amt-out') + '">' + (x.type==='sale'?'+':'-') + fmt(x.amt) + '</span>' +
+        '<button type="button" class="btn btn-danger" onclick="delEntry(' + x.id + ')">X</button></div></div>';
+    }
+  }
+  document.getElementById('sumSales').textContent = fmt(mSales);
+  document.getElementById('sumExp').textContent = fmt(mExp);
+  document.getElementById('sumNet').textContent = fmt(mSales - mExp);
+  document.getElementById('sumCash').textContent = fmt(cash);
+  document.getElementById('sumMomo').textContent = fmt(momo);
+  document.getElementById('daySales').textContent = fmt(dSales);
+  document.getElementById('dayExp').textContent = fmt(dExp);
+  document.getElementById('dayNet').textContent = fmt(dSales - dExp);
+  document.getElementById('txList').innerHTML = listHtml || '<small style="color:#6b7280">No entries for this date.</small>';
+
+  var bars = '';
+  for (var k in cats) {
+    var pct = mSales > 0 ? Math.round((cats[k]/mSales)*100) : 0;
+    bars += '<div class="bar-row"><div class="row" style="justify-content:space-between"><span>' + k + '</span><strong>' + fmt(cats[k]) + ' (' + pct + '%)</strong></div><div class="bar-bg"><div class="bar-fill" style="width:' + pct + '%"></div></div></div>';
+  }
+  document.getElementById('catBars').innerHTML = bars || '<small style="color:#6b7280">No sales recorded this month.</small>';
+}
+function exportText() {
+  var box = document.getElementById('exportBox');
+  box.style.display = 'block';
+  box.value = JSON.stringify(entries);
+  box.select();
+  try { document.execCommand('copy'); showToast('Backup copied to clipboard'); } catch(e) {}
+}
+var clearArm = false;
+function confirmClear() {
+  if (!clearArm) { clearArm = true; showToast('Tap Reset All again to wipe data'); setTimeout(function(){ clearArm = false; }, 3000); return; }
+  entries = []; saveStore(); clearArm = false; render(); showToast('All data cleared');
+}
+
+setToday('sDate'); setToday('eDate'); setToday('dDate');
+document.getElementById('filterMonth').value = todayStr().slice(0,7);
+document.getElementById('filterMonth').addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
