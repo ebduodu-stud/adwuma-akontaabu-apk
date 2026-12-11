@@ -1,0 +1,3626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Adwuma ho Akontaabu</title>
+  <style>
+    :root {
+      --emerald: #065f46;
+      --emerald-mid: #047857;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --cream: #fafaf9;
+      --cream-dark: #f5f5f4;
+      --card: #ffffff;
+      --ink: #1c1917;
+      --ink-muted: #57534e;
+      --ink-light: #78716c;
+      --border: #e7e5e4;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      --crimson: #dc2626;
+      --crimson-light: #fef2f2;
+      --crimson-border: #fecaca;
+      --radius: 14px;
+      --shadow: 0 2px 8px rgba(28, 25, 23, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: 84px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      min-height: 44px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-mid) 100%);
+      color: #ffffff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(6, 95, 70, 0.22);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      opacity: 0.88;
+      margin: 1px 0 0 0;
+    }
+
+    .lang-switch-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      padding: 7px 13px;
+      min-height: 38px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 999px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-switch-btn:active {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 2px 0 0 0;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--emerald);
+      color: #ffffff;
+      padding: 11px 18px;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--emerald-mid);
+    }
+
+    .btn-amber {
+      background-color: var(--amber);
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-soft-emerald {
+      background-color: var(--emerald-light);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      padding: 8px 12px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-danger {
+      background-color: var(--crimson-light);
+      color: var(--crimson);
+      border: 1px solid var(--crimson-border);
+      padding: 8px 12px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-danger-solid {
+      background-color: var(--crimson);
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+
+    .btn-icon-sm {
+      min-height: 34px;
+      padding: 4px 9px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Form Controls */
+    .date-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--cream-dark);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .date-toolbar label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    input[type="date"],
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      border: 1px solid #d6d3d1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 15px;
+      color: var(--ink);
+      background: #ffffff;
+      min-height: 44px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.14);
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .kpi-sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    .kpi-value {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 6px 0 4px 0;
+      letter-spacing: -0.3px;
+    }
+
+    .text-emerald { color: var(--emerald); }
+    .text-amber { color: var(--amber); }
+    .text-crimson { color: var(--crimson); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-profit {
+      background: var(--emerald-light);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .badge-loss {
+      background: var(--crimson-light);
+      color: var(--crimson);
+      border: 1px solid var(--crimson-border);
+    }
+
+    .badge-neutral {
+      background: var(--amber-light);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    /* Pure CSS Visual Bar Charts */
+    .chart-group {
+      margin-bottom: 12px;
+    }
+
+    .chart-row-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .bar-track {
+      background: var(--cream-dark);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 4px;
+    }
+
+    .bar-fill-sales {
+      background: var(--emerald);
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .bar-fill-expense {
+      background: var(--amber);
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    /* Accordion Categories for Expense Form */
+    .cat-accordion {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: #ffffff;
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .cat-header-wrap {
+      display: flex;
+      align-items: stretch;
+      background: var(--cream-dark);
+      border-bottom: 1px solid transparent;
+    }
+
+    .cat-accordion.open .cat-header-wrap {
+      background: var(--emerald-light);
+      border-bottom-color: var(--emerald-border);
+    }
+
+    .cat-header {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      background: transparent;
+      border-radius: 0;
+      text-align: left;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .cat-name-main {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+      display: block;
+    }
+
+    .cat-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cat-subtotal {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--emerald);
+      background: #ffffff;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .cat-body {
+      display: none;
+      padding: 12px 15px;
+    }
+
+    .cat-accordion.open .cat-body {
+      display: block;
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .item-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .item-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .item-field:last-child {
+      border-bottom: none;
+    }
+
+    .item-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-label small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-light);
+    }
+
+    .currency-input-wrap {
+      position: relative;
+      width: 118px;
+      flex-shrink: 0;
+    }
+
+    .currency-prefix {
+      position: absolute;
+      left: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-light);
+      pointer-events: none;
+    }
+
+    .currency-input-wrap input {
+      width: 100%;
+      padding-left: 34px;
+      padding-right: 8px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    /* Edit Mode Row Controls */
+    .edit-mode-banner {
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      color: #92400e;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .item-edit-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Custom Misc Rows */
+    .misc-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .misc-row input[type="text"] {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Summary Sticky Bar inside Forms */
+    .form-summary-bar {
+      background: var(--emerald);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .form-summary-total {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--cream-dark);
+      color: var(--ink-muted);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr.total-row td {
+      font-weight: 800;
+      background: var(--cream-dark);
+      border-top: 2px solid #d6d3d1;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Ledger Cards for Mobile */
+    .ledger-entry-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .ledger-entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .ledger-entry-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--cream);
+      padding: 8px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .ledger-entry-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 45;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 4px;
+      border-radius: 0;
+      color: var(--ink-light);
+      font-size: 11px;
+      font-weight: 600;
+      gap: 3px;
+      min-height: 58px;
+    }
+
+    .nav-btn.active {
+      color: var(--emerald);
+      background: var(--emerald-light);
+      font-weight: 700;
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Custom Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+    }
+
+    .modal-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #1c1917;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.success {
+      background: var(--emerald);
+    }
+
+    .toast.error {
+      background: var(--crimson);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Header with Language Toggle -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            <line x1="8" y1="7" x2="16" y2="7"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title" data-i18n="appTitle">Business Ledger</h1>
+          <p class="brand-sub" id="header-sub-lines">Kooko • Waakye • Jollof &amp; Fried Rice Ledger</p>
+        </div>
+      </div>
+      <button type="button" id="btn-lang-toggle" class="lang-switch-btn" aria-label="Switch Language">
+        Twi
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- ==================== TAB 1: MONTHLY OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-view active">
+      <div class="date-toolbar">
+        <label for="overview-month-select" data-i18n="labelMonth">Month:</label>
+        <select id="overview-month-select" style="flex:1; min-width: 160px;"></select>
+        <button type="button" id="btn-overview-current" class="btn-soft-emerald" data-i18n="btnCurrentMonth">Current Month</button>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div>
+            <span class="kpi-label" data-i18n="kpiSalesLabel">Total Sales</span>
+            <div id="kpi-sales" class="kpi-value text-emerald">GH₵ 0.00</div>
+          </div>
+          <span id="kpi-sales-sub" class="kpi-sub">0 recorded day(s)</span>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <span class="kpi-label" data-i18n="kpiExpensesLabel">Total Expenses</span>
+            <div id="kpi-expenses" class="kpi-value text-amber">GH₵ 0.00</div>
+          </div>
+          <span class="kpi-sub" data-i18n="kpiExpensesSub">Ingredients &amp; Wages</span>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <span class="kpi-label" data-i18n="kpiNetLabel">Net Profit / Loss</span>
+            <div id="kpi-net" class="kpi-value text-emerald">GH₵ 0.00</div>
+          </div>
+          <div><span id="kpi-net-badge" class="badge badge-neutral">Break-even</span></div>
+        </div>
+
+        <div class="kpi-card">
+          <div>
+            <span class="kpi-label" data-i18n="kpiCreditLabel">Credit Balance</span>
+            <div id="kpi-credit" class="kpi-value">GH₵ 0.00</div>
+          </div>
+          <span id="kpi-credit-sub" class="kpi-sub">Credit: GH₵ 0.00 • Paid: GH₵ 0.00</span>
+        </div>
+      </div>
+
+      <!-- Food Line Breakdown Chart -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="chartFoodTitle">Food Line Performance</h2>
+            <p class="card-subtitle" data-i18n="chartFoodSub">Comparing Sales vs Direct Expenses</p>
+          </div>
+        </div>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background: var(--emerald);"></span><span data-i18n="legendSales">Sales</span></span>
+          <span><span class="legend-dot" style="background: var(--amber);"></span><span data-i18n="legendExpenses">Expenses</span></span>
+        </div>
+        <div id="foodline-chart-container"></div>
+      </div>
+
+      <!-- Daily Sales vs Expenses Trend -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="chartDailyTitle">Daily Activity Breakdown</h2>
+            <p class="card-subtitle" data-i18n="chartDailySub">Day-by-day comparison for selected period</p>
+          </div>
+        </div>
+        <div id="daily-chart-container"></div>
+      </div>
+
+      <!-- Top 5 Expense Items -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="chartTopExpTitle">Top 5 Expense Items</h2>
+            <p class="card-subtitle" data-i18n="chartTopExpSub">Highest spending ingredients or wages this period</p>
+          </div>
+        </div>
+        <div id="top-expenses-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: RECORD EXPENSES ==================== -->
+    <section id="tab-expenses" class="tab-view">
+      <div class="card" style="padding-bottom: 12px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="expTitle">Record Expenses</h2>
+            <p class="card-subtitle" data-i18n="expSub">Enter daily ingredients, supplies, and staff wages in GH₵</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btn-toggle-exp-manage" class="btn-soft-emerald">Manage Items &amp; Categories</button>
+            <button type="button" id="btn-clear-expense-form" class="btn-outline" data-i18n="btnClearForm">Clear Form</button>
+          </div>
+        </div>
+
+        <div id="exp-manage-banner" class="edit-mode-banner" style="display:none;">
+          <span data-i18n="expManageBanner">Edit Mode: Add, rename, or remove categories and items below.</span>
+          <button type="button" id="btn-add-exp-category" class="btn-amber btn-icon-sm" data-i18n="btnAddCategory">+ Category</button>
+        </div>
+
+        <div class="date-toolbar" style="margin-bottom: 0;">
+          <label for="expense-date" data-i18n="labelDate">Date:</label>
+          <input type="date" id="expense-date" style="flex:1;" />
+          <button type="button" id="btn-expense-today" class="btn-soft-emerald" data-i18n="btnToday">Today</button>
+        </div>
+      </div>
+
+      <!-- Categories rendered dynamically -->
+      <div id="expense-categories-wrapper"></div>
+
+      <!-- Sticky Save Bar -->
+      <div class="form-summary-bar">
+        <div>
+          <div style="font-size: 12px; opacity: 0.9;" data-i18n="expGrandTotalLabel">Total Expenses (Grand Total)</div>
+          <div id="expense-grand-total" class="form-summary-total">GH₵ 0.00</div>
+        </div>
+        <button type="button" id="btn-save-expenses" class="btn-amber" style="font-size: 15px; padding: 12px 20px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span data-i18n="btnSaveExpenses">Save Expenses</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: RECORD SALES ==================== -->
+    <section id="tab-sales" class="tab-view">
+      <div class="card" style="padding-bottom: 12px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="salesTitle">Record Sales</h2>
+            <p class="card-subtitle" data-i18n="salesSub">Enter cash sales, Momo, credit given, and debts collected</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btn-toggle-sales-manage" class="btn-soft-emerald">Manage Lines &amp; Attendants</button>
+            <button type="button" id="btn-clear-sales-form" class="btn-outline" data-i18n="btnClearForm">Clear Form</button>
+          </div>
+        </div>
+
+        <div id="sales-manage-banner" class="edit-mode-banner" style="display:none;">
+          <span data-i18n="salesManageBanner">Edit Mode: Add, rename, or remove food lines and attendants.</span>
+          <button type="button" id="btn-add-sales-division" class="btn-amber btn-icon-sm" data-i18n="btnAddFoodLine">+ Food Line</button>
+        </div>
+
+        <div class="date-toolbar" style="margin-bottom: 0;">
+          <label for="sales-date" data-i18n="labelDate">Date:</label>
+          <input type="date" id="sales-date" style="flex:1;" />
+          <button type="button" id="btn-sales-today" class="btn-soft-emerald" data-i18n="btnToday">Today</button>
+        </div>
+      </div>
+
+      <!-- Sales Sections rendered dynamically -->
+      <div id="sales-sections-wrapper"></div>
+
+      <!-- Live Sales Totals Card -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" data-i18n="salesBreakdownTitle">Sales Breakdown Summary</h3>
+        </div>
+        <div class="kpi-grid" style="margin-bottom: 0;">
+          <div style="background: var(--cream); padding: 10px; border-radius: 10px;">
+            <span class="kpi-sub" data-i18n="salesCashLabel">Cash Sales</span>
+            <strong id="sales-live-cash" class="text-emerald" style="font-size: 16px;">GH₵ 0.00</strong>
+          </div>
+          <div style="background: var(--cream); padding: 10px; border-radius: 10px;">
+            <span class="kpi-sub" data-i18n="salesMomoLabel">Momo Total</span>
+            <strong id="sales-live-momo" class="text-emerald" style="font-size: 16px;">GH₵ 0.00</strong>
+          </div>
+          <div style="background: var(--cream); padding: 10px; border-radius: 10px;">
+            <span class="kpi-sub" data-i18n="salesCreditLabel">Credit Given</span>
+            <strong id="sales-live-credit" class="text-amber" style="font-size: 16px;">GH₵ 0.00</strong>
+          </div>
+          <div style="background: var(--cream); padding: 10px; border-radius: 10px;">
+            <span class="kpi-sub" data-i18n="salesCollectedLabel">Debt Collected</span>
+            <strong id="sales-live-collected" style="font-size: 16px;">GH₵ 0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-summary-bar">
+        <div>
+          <div style="font-size: 12px; opacity: 0.9;" data-i18n="salesGrandTotalLabel">Total Revenue</div>
+          <div id="sales-grand-total" class="form-summary-total">GH₵ 0.00</div>
+        </div>
+        <button type="button" id="btn-save-sales" class="btn-amber" style="font-size: 15px; padding: 12px 20px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span data-i18n="btnSaveSales">Save Sales</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DAILY SUMMARY & LEDGER ==================== -->
+    <section id="tab-ledger" class="tab-view">
+      <!-- Single-Day Matrix Inspector -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="matrixTitle">Single-Day Profit &amp; Loss</h2>
+            <p class="card-subtitle" data-i18n="matrixSub">Profit &amp; loss breakdown by food line for any selected day</p>
+          </div>
+        </div>
+
+        <div class="date-toolbar">
+          <label for="inspector-date" data-i18n="labelSelectDate">Select Date:</label>
+          <input type="date" id="inspector-date" style="flex:1;" />
+          <button type="button" id="btn-inspector-today" class="btn-soft-emerald" data-i18n="btnToday">Today</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thCategory">Food Line</th>
+                <th class="num" data-i18n="thExpenses">Expenses</th>
+                <th class="num" data-i18n="thSales">Sales</th>
+                <th class="num" data-i18n="thNet">Net</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="reaction-cell-box" style="margin-top: 12px; padding: 12px; border-radius: 10px; text-align: center; font-weight: 700;"></div>
+      </div>
+
+      <!-- Chronological Ledger List -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="ledgerTitle">All Daily Records</h2>
+            <p class="card-subtitle" data-i18n="ledgerSub">Search, view receipts, edit, or delete saved daily records</p>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <input type="text" id="ledger-search" placeholder="Search by date or item..." style="width: 100%;" />
+        </div>
+
+        <div id="ledger-list-container"></div>
+      </div>
+
+      <!-- Data Management & File Backup Tools -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" data-i18n="backupTitle">File Backup &amp; Ledger Tools</h2>
+            <p class="card-subtitle" data-i18n="backupSub">Save or restore a .json backup file on your device</p>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
+          <button type="button" id="btn-export-backup" class="btn-primary" data-i18n="btnExportBackup">Save Backup File (.json)</button>
+          <button type="button" id="btn-open-restore" class="btn-soft-emerald" data-i18n="btnOpenRestore">Restore Backup File</button>
+          <button type="button" id="btn-load-sample" class="btn-outline" data-i18n="btnLoadSample">Load Sample Data</button>
+          <button type="button" id="btn-clear-all" class="btn-danger" data-i18n="btnClearAll">Clear All Data</button>
+        </div>
+        <!-- Hidden fallback file input for browser testing -->
+        <input type="file" id="browser-file-input" accept=".json,application/json" style="display:none;" />
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sticky Bottom Tab Bar -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <button type="button" class="nav-btn active" data-tab="overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      <span data-i18n="navOverview">Overview</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="expenses">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+      <span data-i18n="navExpenses">Expenses</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="sales">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+      <span data-i18n="navSales">Sales</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="ledger">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span data-i18n="navLedger">Ledger</span>
+    </button>
+  </nav>
+
+  <!-- Custom Receipt / Details Modal -->
+  <div id="receipt-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="receipt-modal-title" class="modal-title">Daily Receipt</h3>
+      <div id="receipt-modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="btn-close-receipt" class="btn-primary" data-i18n="btnClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="confirm-modal-title" class="modal-title">Confirm Action</h3>
+      <p id="confirm-modal-message" style="color: var(--ink-muted); margin: 0;"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-confirm-cancel" class="btn-outline" data-i18n="btnCancel">Cancel</button>
+        <button type="button" id="btn-confirm-ok" class="btn-danger-solid" data-i18n="btnConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic Schema Editor Modal -->
+  <div id="schema-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="schema-modal-title" class="modal-title">Edit Item</h3>
+      <div id="schema-modal-fields"></div>
+      <div class="modal-actions">
+        <button type="button" id="btn-schema-cancel" class="btn-outline" data-i18n="btnCancel">Cancel</button>
+        <button type="button" id="btn-schema-save" class="btn-primary" data-i18n="btnSave">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // 0. EDITABLE LANGUAGE DICTIONARY (ENGLISH & TWI)
+      //    Edit any phrase under `tw: { ... }` or `en: { ... }` below.
+      // =========================================================================
+      const I18N = {
+        en: {
+          // Header & Navigation
+          appTitle: "Business Ledger",
+          headerLedgerSuffix: "Ledger",
+          switchToLabel: "Twi",
+          navOverview: "Overview",
+          navExpenses: "Expenses",
+          navSales: "Sales",
+          navLedger: "Ledger",
+
+          // Common Buttons & Dates
+          labelDate: "Date:",
+          labelSelectDate: "Select Date:",
+          labelMonth: "Month:",
+          btnToday: "Today",
+          btnCurrentMonth: "Current Month",
+          btnClearForm: "Clear Form",
+          btnClose: "Close",
+          btnCancel: "Cancel",
+          btnConfirm: "Confirm",
+          btnSave: "Save",
+          btnEdit: "Edit",
+          allMonthsOption: "All Months",
+          monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+          monthsFull: [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+          ],
+
+          // Tab 1: Overview
+          kpiSalesLabel: "Total Sales",
+          kpiSalesSubFn: function (n) { return n + " recorded day(s)"; },
+          kpiExpensesLabel: "Total Expenses",
+          kpiExpensesSub: "Ingredients & Wages",
+          kpiNetLabel: "Net Profit / Loss",
+          kpiCreditLabel: "Credit Balance",
+          kpiCreditSubFn: function (given, paid) { return "Credit: " + given + " • Paid: " + paid; },
+          statusProfit: "Profit!",
+          statusLoss: "Loss",
+          statusEven: "Break-even",
+          chartFoodTitle: "Food Line Performance",
+          chartFoodSub: "Comparing Sales vs Direct Expenses",
+          legendSales: "Sales",
+          legendExpenses: "Expenses",
+          sharedOverheadName: "Shared Overhead & Wages",
+          chartDailyTitle: "Daily Activity Breakdown",
+          chartDailySub: "Day-by-day comparison for selected period",
+          emptyMonthData: "No entries recorded for this month yet.",
+          chartTopExpTitle: "Top 5 Expense Items",
+          chartTopExpSub: "Highest spending ingredients or wages this period",
+          emptyTopExpenses: "No itemized expenses recorded for this period.",
+
+          // Tab 2: Expenses
+          expTitle: "Record Expenses",
+          expSub: "Enter daily ingredients, supplies, and staff wages in GH₵",
+          btnManageExp: "Manage Items & Categories",
+          btnDoneManaging: "Done Managing",
+          expManageBanner: "Edit Mode: Add, rename, or remove categories and items below.",
+          btnAddCategory: "+ Category",
+          btnAddItemToFn: function (catName) { return "+ Add Item to " + catName; },
+          miscCatTitle: "Miscellaneous Expenses",
+          miscPlaceholder: "Item name (e.g. Transport)",
+          btnAddMiscRow: "+ Add One-Off Expense Row",
+          miscDefaultName: "Miscellaneous Item",
+          expGrandTotalLabel: "Total Expenses (Grand Total)",
+          btnSaveExpenses: "Save Expenses",
+          toastSavedExpensesFn: function (d) { return "Saved expenses for " + d; },
+
+          // Tab 3: Sales
+          salesTitle: "Record Sales",
+          salesSub: "Enter cash sales, Momo, credit given, and debts collected",
+          btnManageSales: "Manage Lines & Attendants",
+          salesManageBanner: "Edit Mode: Add, rename, or remove food lines and attendants.",
+          btnAddFoodLine: "+ Food Line",
+          btnAddAttendant: "+ Add Attendant / Counter",
+          attendantSub: "Direct cash counter",
+          cashSuffix: "(Cash)",
+          momoLabel: "Momo",
+          momoSub: "Mobile Money sales",
+          creditGivenLabel: "Credit Given",
+          creditGivenSub: "Sold on credit today",
+          debtCollectedLabel: "Debt Collected",
+          debtCollectedSub: "Old credit repaid today",
+          salesBreakdownTitle: "Sales Breakdown Summary",
+          salesCashLabel: "Cash Sales",
+          salesMomoLabel: "Momo Total",
+          salesCreditLabel: "Credit Given",
+          salesCollectedLabel: "Debt Collected",
+          salesGrandTotalLabel: "Total Revenue",
+          btnSaveSales: "Save Sales",
+          toastSavedSalesFn: function (d) { return "Saved sales for " + d; },
+
+          // Tab 4: Matrix, Ledger & Backup
+          matrixTitle: "Single-Day Profit & Loss",
+          matrixSub: "Profit & loss breakdown by food line for any selected day",
+          thCategory: "Food Line",
+          thExpenses: "Expenses",
+          thSales: "Sales",
+          thNet: "Net",
+          totalRowPrefix: "TOTAL",
+          rxNoRecordsFn: function (d) { return "No records saved for " + d + " yet."; },
+          rxProfitFn: function (amt) { return "Profit of " + amt; },
+          rxLossFn: function (amt) { return "Deficit of " + amt; },
+          rxEven: "Break-even: GH₵ 0.00",
+          ledgerTitle: "All Daily Records",
+          ledgerSub: "Search, view receipts, edit, or delete saved daily records",
+          ledgerSearchPlaceholder: "Search by date (e.g. 2026-12 or Sep) or item...",
+          emptyLedgerSearch: "No matching ledger records found.",
+          cardExpLabel: "Expenses",
+          cardSalesLabel: "Sales",
+          cardNetLabel: "Net",
+          btnReceipt: "Receipt",
+          btnEditExp: "Edit Expenses",
+          btnEditSales: "Edit Sales",
+          btnDelete: "Delete",
+          toastLoadedExpFn: function (d) { return "Loaded " + d + " expenses"; },
+          toastLoadedSalesFn: function (d) { return "Loaded " + d + " sales"; },
+          confirmDeleteTitle: "Delete Entry",
+          confirmDeleteMsgFn: function (d) { return "Are you sure you want to delete all records for " + d + "?"; },
+          toastDeletedFn: function (d) { return "Deleted " + d; },
+
+          // Receipt Modal
+          receiptTitlePrefix: "Receipt: ",
+          receiptSalesLabel: "Sales:",
+          receiptExpensesLabel: "Expenses:",
+          receiptNetLabel: "Net:",
+          receiptItemizedExp: "Itemized Expenses",
+          receiptNoExp: "No expense items recorded for this date.",
+          receiptSalesBreakdown: "Sales Breakdown",
+          receiptCreditShort: "Credit",
+          receiptCollectedShort: "Collected",
+
+          // Backup & Tools
+          backupTitle: "File Backup & Ledger Tools",
+          backupSub: "Save or restore a .json backup file on your device",
+          btnExportBackup: "Save Backup File (.json)",
+          btnOpenRestore: "Restore Backup File",
+          btnLoadSample: "Load Sample Data",
+          btnClearAll: "Clear All Data",
+          toastBackupSaved: "Backup file saved successfully!",
+          toastBackupRestored: "Backup file restored successfully!",
+          toastBackupReadError: "Could not read backup file: ",
+          toastDownloadedFn: function (f) { return "Downloaded " + f; },
+          confirmSampleTitle: "Load Sample Data",
+          confirmSampleMsg: "This will add the sample ledger entries. Continue?",
+          toastSampleLoaded: "Sample entries loaded!",
+          confirmClearTitle: "Clear All Ledger Data",
+          confirmClearMsg: "This will permanently erase all saved expenses and sales on this device. Are you sure?",
+          toastAllCleared: "All ledger records cleared",
+
+          // Schema Modals
+          modalAddCatTitle: "Add Expense Category",
+          modalEditCatTitle: "Edit Category",
+          fieldCatTwi: "Category Name (Twi)",
+          fieldCatEn: "Category Name (English)",
+          fieldCatLink: "Link Profit/Loss to Food Line",
+          errEnterCat: "Enter a category name",
+          toastCatAdded: "Category added!",
+          toastCatUpdated: "Category updated!",
+          confirmRemoveCatTitle: "Remove Category",
+          confirmRemoveCatMsgFn: function (name) { return "Remove '" + name + "' from the expense form? Existing saved totals remain safe."; },
+          toastCatRemoved: "Category removed",
+          modalAddItemTitleFn: function (cat) { return "Add Item to " + cat; },
+          modalEditItemTitle: "Edit Expense Item",
+          fieldItemTwi: "Item Name (Twi)",
+          fieldItemEn: "Item Name (English)",
+          errEnterItem: "Enter an item name",
+          toastItemAdded: "Item added!",
+          toastItemUpdated: "Item updated!",
+          confirmRemoveItemTitle: "Remove Item",
+          confirmRemoveItemMsgFn: function (item, cat) { return "Remove '" + item + "' from " + cat + "?"; },
+          toastItemRemoved: "Item removed",
+          modalAddDivTitle: "Add Food Line",
+          modalEditDivTitle: "Edit Food Line",
+          fieldDivTitle: "Food Line Name",
+          fieldFirstAtt: "First Attendant / Counter Name",
+          errEnterDiv: "Enter a food line name",
+          toastDivAdded: "Food line added!",
+          toastDivUpdated: "Food line updated!",
+          confirmRemoveDivTitle: "Remove Food Line",
+          confirmRemoveDivMsgFn: function (name) { return "Remove '" + name + "' from sales tracking?"; },
+          toastDivRemoved: "Food line removed",
+          modalAddAttTitleFn: function (div) { return "Add Attendant to " + div; },
+          modalEditAttTitle: "Edit Attendant",
+          fieldAttLabel: "Attendant / Counter Name",
+          errEnterAtt: "Enter an attendant name",
+          toastAttAdded: "Attendant added!",
+          toastAttUpdated: "Attendant updated!",
+          confirmRemoveAttTitle: "Remove Attendant",
+          confirmRemoveAttMsgFn: function (att, div) { return "Remove '" + att + "' from " + div + "?"; },
+          toastAttRemoved: "Attendant removed"
+        },
+
+        tw: {
+          // Header & Navigation
+          appTitle: "Adwuma ho Akontaabu",
+          headerLedgerSuffix: "Akontaabu",
+          switchToLabel: "English",
+          navOverview: "Nsɛm Tɔfa",
+          navExpenses: "Ɛka",
+          navSales: "Ntɔn",
+          navLedger: "Nwoma",
+
+          // Common Buttons & Dates
+          labelDate: "Da:",
+          labelSelectDate: "Yi Da:",
+          labelMonth: "Bosome:",
+          btnToday: "Ɛnnɛ",
+          btnCurrentMonth: "Bosome Yi",
+          btnClearForm: "Pepa Ho",
+          btnClose: "To Mu",
+          btnCancel: "Gyae",
+          btnConfirm: "Pene So",
+          btnSave: "Sie",
+          btnEdit: "Sesa",
+          allMonthsOption: "Abosome Nyinaa",
+          monthsShort: ["Ɔpɛp", "Ɔgye", "Ɔben", "Ofor", "Kɔt", "Aye", "Kit", "Ɔsan", "Ɛbɔ", "Ahin", "Obub", "Ɔpen"],
+          monthsFull: [
+            "Ɔpɛpɔn", "Ɔgyefoɔ", "Ɔbenem", "Oforisuo", "Kɔtɔnimma", "Ayɛwohomumɔ",
+            "Kitawonsa", "Ɔsannaa", "Ɛbɔ", "Ahinime", "Obubuo", "Ɔpenimma"
+          ],
+
+          // Tab 1: Overview
+          kpiSalesLabel: "Ade a Yɛtɔnee",
+          kpiSalesSubFn: function (n) { return "Nna a yɛkyerɛwee: " + n; },
+          kpiExpensesLabel: "Ɛka a Yɛbɔe",
+          kpiExpensesSub: "Nneɛma ne Akatua",
+          kpiNetLabel: "Sika a Ɛkaa Akyi",
+          kpiCreditLabel: "Eka a Ɛda Hɔ",
+          kpiCreditSubFn: function (given, paid) { return "Firi: " + given + " • Tuae: " + paid; },
+          statusProfit: "Yenyaa Mfaso!",
+          statusLoss: "Yɛbɔɔ Ka",
+          statusEven: "Ɛyɛ Pɛ",
+          chartFoodTitle: "Aduane Biara Dwumadie",
+          chartFoodSub: "Ade a Yɛtɔnee ne Ɛka a Yɛbɔe",
+          legendSales: "Ade a Yɛtɔnee",
+          legendExpenses: "Ɛka a Yɛbɔe",
+          sharedOverheadName: "Nneɛma Afoforo ne Akatua",
+          chartDailyTitle: "Da Biara Dwumadie",
+          chartDailySub: "Da biara ntɔn ne ɛka",
+          emptyMonthData: "Yɛnkyerɛw hwee wɔ bosome yi mu ɛ.",
+          chartTopExpTitle: "Nneɛma 5 a Ɛgye Sika Paa",
+          chartTopExpSub: "Nneɛma anaa akatua a ɛgyee sika kɛseɛ",
+          emptyTopExpenses: "Yɛnkyerɛw ɛka biara wɔ saa bere yi mu.",
+
+          // Tab 2: Expenses
+          expTitle: "Ɛka a Yɛbɔe",
+          expSub: "Kyerɛw da biara nneɛma ne adwumayɛfo akatua wɔ GH₵ mu",
+          btnManageExp: "Sesa Nneɛma",
+          btnDoneManaging: "Mawie",
+          expManageBanner: "Fa nneɛma foforo ka ho, sesa din, anaa yi bi firi hɔ.",
+          btnAddCategory: "+ Kuw Foforo",
+          btnAddItemToFn: function (catName) { return "+ Fa Adeɛ Ka " + catName + " Ho"; },
+          miscCatTitle: "Ɛka Afoforo",
+          miscPlaceholder: "Adeɛ din (sɛ ebia Lɔre)",
+          btnAddMiscRow: "+ Fa Ɛka Foforo Ka Ho",
+          miscDefaultName: "Adeɛ Foforo",
+          expGrandTotalLabel: "Ɛka a Yɛbɔe Nyinaa",
+          btnSaveExpenses: "Sie Ɛka",
+          toastSavedExpensesFn: function (d) { return "Yɛasie " + d + " ɛka no"; },
+
+          // Tab 3: Sales
+          salesTitle: "Sika a Yɛatɔn Anya",
+          salesSub: "Kyerɛw sika nsa, Momo, nea yɛde firiie, ne ɛka a obi tuae",
+          btnManageSales: "Sesa Adwumayɛfo",
+          salesManageBanner: "Fa aduane anaa ɔtɔnfo foforo ka ho, sesa din, anaa yi bi.",
+          btnAddFoodLine: "+ Aduane Foforo",
+          btnAddAttendant: "+ Fa Ɔtɔnfo Ka Ho",
+          attendantSub: "Sika nsa",
+          cashSuffix: "(Sika Nsa)",
+          momoLabel: "Momo",
+          momoSub: "Mobile Money sika",
+          creditGivenLabel: "Nea Yɛde Firiie",
+          creditGivenSub: "Deɛ yɛtɔn maa obi bosea ɛnnɛ",
+          debtCollectedLabel: "Ɛka a Obi Tuae",
+          debtCollectedSub: "Bosea dada a obi tuae ɛnnɛ",
+          salesBreakdownTitle: "Ntɔn Nkyekyɛmu",
+          salesCashLabel: "Sika Nsa",
+          salesMomoLabel: "Momo Nyinaa",
+          salesCreditLabel: "Nea Yɛde Firiie",
+          salesCollectedLabel: "Ɛka a Obi Tuae",
+          salesGrandTotalLabel: "Ade a Yɛtɔnee Nyinaa",
+          btnSaveSales: "Sie Ntɔn",
+          toastSavedSalesFn: function (d) { return "Yɛasie " + d + " ntɔn no"; },
+
+          // Tab 4: Matrix, Ledger & Backup
+          matrixTitle: "Bɔ Eda No Hyɛ Ha",
+          matrixSub: "Hwɛ mfasoɔ anaa ɛka wɔ da koro pɛ mu",
+          thCategory: "Aduane",
+          thExpenses: "Ɛka a Yɛbɔe",
+          thSales: "Ade a Yɛtɔnee",
+          thNet: "Sika a Ɛkaa Akyi",
+          totalRowPrefix: "NYINAA",
+          rxNoRecordsFn: function (d) { return "Yɛnkyerɛw hwee mmaa " + d + " ɛ."; },
+          rxProfitFn: function (amt) { return "Yenyaa Mfaso! (" + amt + ")"; },
+          rxLossFn: function (amt) { return "Yɛbɔɔ Ka (" + amt + ")"; },
+          rxEven: "Ɛyɛ Pɛ: GH₵ 0.00",
+          ledgerTitle: "Yenyaa Mfaso anaa Yɛbɔɔ Ka",
+          ledgerSub: "Hwehwɛ, hwɛ nkrataa, sesa, anaa pepa da biara akontaabu",
+          ledgerSearchPlaceholder: "Hwehwɛ da anaa adeɛ din...",
+          emptyLedgerSearch: "Yɛannya akontaabu biara a ɛne wei hyia.",
+          cardExpLabel: "Ɛka a Yɛbɔe",
+          cardSalesLabel: "Ade a Yɛtɔnee",
+          cardNetLabel: "Sika a Ɛkaa Akyi",
+          btnReceipt: "Krataa",
+          btnEditExp: "Sesa Ɛka",
+          btnEditSales: "Sesa Ntɔn",
+          btnDelete: "Pepa",
+          toastLoadedExpFn: function (d) { return "Yɛabue " + d + " ɛka no"; },
+          toastLoadedSalesFn: function (d) { return "Yɛabue " + d + " ntɔn no"; },
+          confirmDeleteTitle: "Pepa Akontaabu",
+          confirmDeleteMsgFn: function (d) { return "Wopɛ sɛ wopepa " + d + " akontaabu nyinaa?"; },
+          toastDeletedFn: function (d) { return "Yɛapepa " + d; },
+
+          // Receipt Modal
+          receiptTitlePrefix: "Krataa: ",
+          receiptSalesLabel: "Ade a Yɛtɔnee:",
+          receiptExpensesLabel: "Ɛka a Yɛbɔe:",
+          receiptNetLabel: "Sika a Ɛkaa Akyi:",
+          receiptItemizedExp: "Nneɛma a Yɛtɔe",
+          receiptNoExp: "Yɛnkyerɛw ɛka biara wɔ saa da yi so.",
+          receiptSalesBreakdown: "Ntɔn Nkyekyɛmu",
+          receiptCreditShort: "Firi",
+          receiptCollectedShort: "Tuae",
+
+          // Backup & Tools
+          backupTitle: "Backup ne Nnwinnadeɛ",
+          backupSub: "Sie anaa san fa .json backup file bra wo fon so",
+          btnExportBackup: "Sie Backup File (.json)",
+          btnOpenRestore: "San Fa Backup File Bra",
+          btnLoadSample: "Fa Nhwɛso Data Bra",
+          btnClearAll: "Pepa Data Nyinaa",
+          toastBackupSaved: "Yɛasie wo backup file no yie!",
+          toastBackupRestored: "Yɛasan de wo backup file no aba yie!",
+          toastBackupReadError: "Yɛantumi ankan backup file no: ",
+          toastDownloadedFn: function (f) { return "Yɛatwe " + f; },
+          confirmSampleTitle: "Fa Nhwɛso Data Bra",
+          confirmSampleMsg: "Wei de nhwɛso akontaabu bɛka ho. Yɛntoa so?",
+          toastSampleLoaded: "Yɛde nhwɛso data no aba!",
+          confirmClearTitle: "Pepa Data Nyinaa",
+          confirmClearMsg: "Wei bɛpepa ɛka ne ntɔn nyinaa afiri fon yi so koraa. Wopɛ sɛ woyɛ saa?",
+          toastAllCleared: "Yɛapepa akontaabu nyinaa",
+
+          // Schema Modals
+          modalAddCatTitle: "Fa Ɛka Kuw Foforo Ka Ho",
+          modalEditCatTitle: "Sesa Kuw Din",
+          fieldCatTwi: "Kuw Din (Twi)",
+          fieldCatEn: "Kuw Din (Borɔfo)",
+          fieldCatLink: "Aduane a Ɛka Ho",
+          errEnterCat: "Kyerɛw kuw din",
+          toastCatAdded: "Yɛde kuw no aka ho!",
+          toastCatUpdated: "Yɛasesa kuw no!",
+          confirmRemoveCatTitle: "Yi Kuw Firi Hɔ",
+          confirmRemoveCatMsgFn: function (name) { return "Yi '" + name + "' firi ɛka krataa no so? Akontaabu dada no bɛka hɔ."; },
+          toastCatRemoved: "Yɛayi kuw no",
+          modalAddItemTitleFn: function (cat) { return "Fa Adeɛ Ka " + cat + " Ho"; },
+          modalEditItemTitle: "Sesa Adeɛ Din",
+          fieldItemTwi: "Adeɛ Din (Twi)",
+          fieldItemEn: "Adeɛ Din (Borɔfo)",
+          errEnterItem: "Kyerɛw adeɛ din",
+          toastItemAdded: "Yɛde adeɛ no aka ho!",
+          toastItemUpdated: "Yɛasesa adeɛ no!",
+          confirmRemoveItemTitle: "Yi Adeɛ Firi Hɔ",
+          confirmRemoveItemMsgFn: function (item, cat) { return "Yi '" + item + "' firi " + cat + " mu?"; },
+          toastItemRemoved: "Yɛayi adeɛ no",
+          modalAddDivTitle: "Fa Aduane Foforo Ka Ho",
+          modalEditDivTitle: "Sesa Aduane Din",
+          fieldDivTitle: "Aduane Din",
+          fieldFirstAtt: "Ɔtɔnfo Din",
+          errEnterDiv: "Kyerɛw aduane din",
+          toastDivAdded: "Yɛde aduane no aka ho!",
+          toastDivUpdated: "Yɛasesa aduane no!",
+          confirmRemoveDivTitle: "Yi Aduane Firi Hɔ",
+          confirmRemoveDivMsgFn: function (name) { return "Yi '" + name + "' firi ntɔn krataa no so?"; },
+          toastDivRemoved: "Yɛayi aduane no",
+          modalAddAttTitleFn: function (div) { return "Fa Ɔtɔnfo Ka " + div + " Ho"; },
+          modalEditAttTitle: "Sesa Ɔtɔnfo Din",
+          fieldAttLabel: "Ɔtɔnfo Din",
+          errEnterAtt: "Kyerɛw ɔtɔnfo din",
+          toastAttAdded: "Yɛde ɔtɔnfo no aka ho!",
+          toastAttUpdated: "Yɛasesa ɔtɔnfo no!",
+          confirmRemoveAttTitle: "Yi Ɔtɔnfo Firi Hɔ",
+          confirmRemoveAttMsgFn: function (att, div) { return "Yi '" + att + "' firi " + div + " mu?"; },
+          toastAttRemoved: "Yɛayi ɔtɔnfo no"
+        }
+      };
+
+      const LANG_KEY = "adwuma_ho_akontaabu_lang_v1";
+      let currentLang = "en";
+
+      function t(key) {
+        const pack = I18N[currentLang] || I18N.en;
+        return pack[key] !== undefined ? pack[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
+      }
+
+      function catLabel(cat) {
+        if (!cat) return "";
+        return currentLang === "tw" ? (cat.twi || cat.en) : (cat.en || cat.twi);
+      }
+
+      function itemLabel(item) {
+        if (!item) return "";
+        return currentLang === "tw" ? (item.twi || item.en) : (item.en || item.twi);
+      }
+
+      function divLabel(div) {
+        if (!div) return "";
+        if (currentLang === "tw") {
+          return div.titleTw || div.title;
+        }
+        return div.titleEn || div.title;
+      }
+
+      function formatAttendantLabel(rawLabel) {
+        const base = String(rawLabel || "").replace(/\s*\((Cash|Sika Nsa)\)\s*$/i, "").trim();
+        return base + " " + t("cashSuffix");
+      }
+
+      // =========================================================================
+      // 1. SAFE STORAGE & IN-MEMORY FALLBACK
+      // =========================================================================
+      const STORAGE_KEY = "adwuma_ho_akontaabu_v1";
+      const SCHEMA_KEY = "adwuma_ho_akontaabu_schema_v1";
+      let memoryFallback = {};
+
+      function safeGet(key) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : (memoryFallback[key] || null);
+        } catch (err) {
+          return memoryFallback[key] || null;
+        }
+      }
+
+      function safeSet(key, value) {
+        memoryFallback[key] = value;
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          // Fallback already stored in memory
+        }
+      }
+
+      // =========================================================================
+      // 2. DEFAULT & CUSTOMIZABLE SCHEMA
+      // =========================================================================
+      function getDefaultExpenseCategories() {
+        return [
+          {
+            id: "kooko",
+            twi: "Kooko ne Ɛho Nneɛma",
+            en: "Kooko & Ingredients",
+            division: "kooko",
+            items: [
+              { key: "atoko", twi: "Atoko", en: "Millet" },
+              { key: "milk", twi: "Milk", en: "Milk" },
+              { key: "sugar", twi: "Sugar", en: "Sugar" },
+              { key: "nkatee", twi: "Nkateɛ", en: "Groundnuts" },
+              { key: "kooko_nneema", twi: "Kooko Nneɛma", en: "Kooko Spices & Items" },
+              { key: "beans", twi: "Beans", en: "Beans (Koose)" },
+              { key: "esam", twi: "Esam", en: "Flour" },
+              { key: "nneema_esam", twi: "Nneɛma a Yɛde fra Esam", en: "Flour Mix Items" },
+              { key: "brodo", twi: "Brodo", en: "Bread" }
+            ]
+          },
+          {
+            id: "waakye",
+            twi: "Waakye ne Ɛho Nneɛma",
+            en: "Waakye & Ingredients",
+            division: "waakye",
+            items: [
+              { key: "beans", twi: "Beans", en: "Beans" },
+              { key: "emo", twi: "Ɛmo", en: "Rice" },
+              { key: "waakye_ahaban", twi: "Waakye Ahaban", en: "Waakye Leaves" },
+              { key: "tin_tomatoes", twi: "Tin Tomatoes", en: "Tomato Paste" },
+              { key: "tomatoes_papa", twi: "Tomatoes Papa", en: "Fresh Tomatoes" },
+              { key: "amane_monko", twi: "Amane ne Mɔnkɔ", en: "Herrings & Smoked Fish" },
+              { key: "mako", twi: "Mako", en: "Pepper" },
+              { key: "garlic", twi: "Garlic", en: "Garlic" },
+              { key: "spaghetti", twi: "Spaghetti", en: "Spaghetti / Talia" },
+              { key: "salad", twi: "Salad", en: "Cabbage / Salad" },
+              { key: "gari", twi: "Gari", en: "Gari" },
+              { key: "chicken", twi: "Chicken", en: "Chicken" },
+              { key: "nkosua", twi: "Nkosua", en: "Eggs" },
+              { key: "fish", twi: "Fish", en: "Fish" },
+              { key: "kokoo", twi: "Kɔkɔɔ", en: "Ripe Plantain" }
+            ]
+          },
+          {
+            id: "jollof",
+            twi: "Jollof ne Fried Rice",
+            en: "Jollof & Fried Rice Items",
+            division: "jollof",
+            items: [
+              { key: "emo", twi: "Ɛmo", en: "Rice" },
+              { key: "nkosua", twi: "Nkosua", en: "Eggs" },
+              { key: "tin_tomatoes", twi: "Tin Tomatoes", en: "Tomato Paste" },
+              { key: "dark_sauce", twi: "Dark Sauce", en: "Soy / Dark Sauce" }
+            ]
+          },
+          {
+            id: "nneema_afoforo",
+            twi: "Nneɛma Afoforo",
+            en: "General Supplies & Fuel",
+            division: "shared",
+            items: [
+              { key: "angua", twi: "Angua", en: "Cooking Oil" },
+              { key: "sugar", twi: "Sugar", en: "Sugar" },
+              { key: "adeyam", twi: "Adeyam", en: "Seasoning" },
+              { key: "egya", twi: "Egya", en: "Firewood" },
+              { key: "bidie", twi: "Bidie", en: "Charcoal" },
+              { key: "gas", twi: "Gas", en: "Cooking Gas" },
+              { key: "gyeene", twi: "Gyeene", en: "Onions" },
+              { key: "spices", twi: "Spices", en: "Spices" },
+              { key: "nkyene", twi: "Nkyene", en: "Salt" },
+              { key: "vegetables", twi: "Vegetables", en: "Vegetables" },
+              { key: "nsuo", twi: "Nsuo", en: "Water" },
+              { key: "rubber_packs", twi: "Rubber & Packs", en: "Takeaway Packs & Polythene" }
+            ]
+          },
+          {
+            id: "adwumayefo",
+            twi: "Adwumayɛfo Akatua",
+            en: "Staff Wages",
+            division: "shared",
+            items: [
+              { key: "mama", twi: "Mama", en: "Mama" },
+              { key: "agi", twi: "Agi", en: "Agi" },
+              { key: "freda", twi: "Freda", en: "Freda" },
+              { key: "nathasha", twi: "Nathasha", en: "Nathasha" }
+            ]
+          }
+        ];
+      }
+
+      function getDefaultSalesDivisions() {
+        return [
+          {
+            id: "kooko",
+            title: "Kooko",
+            titleEn: "Kooko",
+            titleTw: "Kooko",
+            attendants: [
+              { key: "freda", label: "Freda" },
+              { key: "cee", label: "Cee" },
+              { key: "vida", label: "Vida" }
+            ]
+          },
+          {
+            id: "waakye",
+            title: "Waakye",
+            titleEn: "Waakye",
+            titleTw: "Waakye",
+            attendants: [
+              { key: "agi", label: "Agi" }
+            ]
+          },
+          {
+            id: "jollof",
+            title: "Jollof & Fried Rice",
+            titleEn: "Jollof & Fried Rice",
+            titleTw: "Jollof ne Fried Rice",
+            attendants: [
+              { key: "nathasha", label: "Nathasha" }
+            ]
+          }
+        ];
+      }
+
+      let EXPENSE_CATEGORIES = [];
+      let SALES_DIVISIONS = [];
+      let expenseManageMode = false;
+      let salesManageMode = false;
+      let pendingSchemaSave = null;
+
+      function slugifyKey(text, prefix) {
+        const clean = String(text || "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "_")
+          .replace(/^_+|_+$/g, "");
+        return (clean || prefix || "item") + "_" + String(Date.now()).slice(-4);
+      }
+
+      function loadSchema() {
+        const raw = safeGet(SCHEMA_KEY);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.expenseCategories) && Array.isArray(parsed.salesDivisions)) {
+              EXPENSE_CATEGORIES = parsed.expenseCategories;
+              SALES_DIVISIONS = parsed.salesDivisions;
+              updateHeaderSubtitle();
+              return;
+            }
+          } catch (e) {
+            // Fall through to defaults
+          }
+        }
+        EXPENSE_CATEGORIES = getDefaultExpenseCategories();
+        SALES_DIVISIONS = getDefaultSalesDivisions();
+        saveSchema();
+        updateHeaderSubtitle();
+      }
+
+      function saveSchema() {
+        safeSet(SCHEMA_KEY, JSON.stringify({
+          expenseCategories: EXPENSE_CATEGORIES,
+          salesDivisions: SALES_DIVISIONS
+        }));
+        updateHeaderSubtitle();
+      }
+
+      function updateHeaderSubtitle() {
+        const el = document.getElementById("header-sub-lines");
+        if (!el) return;
+        const names = SALES_DIVISIONS.map(function (d) { return divLabel(d); });
+        el.textContent = (names.length > 0 ? names.join(" • ") : t("appTitle")) + " " + t("headerLedgerSuffix");
+      }
+
+      function buildDivisionSubtitle(div) {
+        const names = div.attendants.map(function (a) {
+          return String(a.label || "").replace(/\s*\((Cash|Sika Nsa)\)\s*$/i, "").trim();
+        });
+        const tail = currentLang === "tw" ? "Momo ne Eka" : "Momo & Credit";
+        return names.length > 0 ? (names.join(", ") + ", " + tail) : tail;
+      }
+
+      // =========================================================================
+      // 3. SAMPLE DATA & LEDGER STORAGE
+      // =========================================================================
+      function getDefaultSampleData() {
+        return {
+          "2026-12-09": {
+            date: "2026-12-09",
+            expenses: {
+              kooko: {
+                atoko: 4, milk: 32, sugar: 2, nkatee: 22, kooko_nneema: 22,
+                beans: 2, esam: 2, nneema_esam: 222, brodo: 2
+              },
+              waakye: {
+                beans: 2, emo: 222, waakye_ahaban: 2, tin_tomatoes: 22,
+                tomatoes_papa: 22, amane_monko: 22, mako: 2, garlic: 2,
+                spaghetti: 222, salad: 2, gari: 2, chicken: 22, nkosua: 22
+              },
+              jollof: {},
+              nneema_afoforo: {},
+              adwumayefo: {},
+              eka_afoforo: []
+            },
+            sales: {
+              kooko: { freda: 500, cee: 100, vida: 100, momo: 200, creditGiven: 0, debtCollected: 0 },
+              waakye: { agi: 0, momo: 0, creditGiven: 0, debtCollected: 0 },
+              jollof: { nathasha: 0, momo: 0, creditGiven: 0, debtCollected: 0 }
+            }
+          },
+          "2026-09-10": {
+            date: "2026-09-10",
+            expenses: {
+              kooko: {
+                atoko: 10, milk: 5, sugar: 5, nkatee: 6, kooko_nneema: 14,
+                beans: 10, esam: 11, nneema_esam: 61, brodo: 5
+              },
+              waakye: {
+                beans: 5, emo: 5, waakye_ahaban: 55, tin_tomatoes: 5,
+                tomatoes_papa: 5, amane_monko: 484, mako: 45, garlic: 44
+              },
+              jollof: {},
+              nneema_afoforo: {},
+              adwumayefo: {},
+              eka_afoforo: []
+            },
+            sales: {
+              kooko: { freda: 0, cee: 0, vida: 0, momo: 0, creditGiven: 0, debtCollected: 0 },
+              waakye: { agi: 0, momo: 0, creditGiven: 0, debtCollected: 0 },
+              jollof: { nathasha: 0, momo: 0, creditGiven: 0, debtCollected: 0 }
+            }
+          }
+        };
+      }
+
+      let ledgerData = {};
+      let pendingConfirmCallback = null;
+
+      function loadLedger() {
+        const raw = safeGet(STORAGE_KEY);
+        if (!raw) {
+          ledgerData = getDefaultSampleData();
+          saveLedger();
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            ledgerData = parsed;
+          } else {
+            ledgerData = getDefaultSampleData();
+          }
+        } catch (e) {
+          ledgerData = getDefaultSampleData();
+        }
+      }
+
+      function saveLedger() {
+        safeSet(STORAGE_KEY, JSON.stringify(ledgerData));
+      }
+
+      // =========================================================================
+      // 4. FORMATTING & DATE HELPERS
+      // =========================================================================
+      function getTodayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function formatGHS(val) {
+        const num = Number(val) || 0;
+        return "GH₵ " + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function formatDisplayDate(isoDate) {
+        if (!isoDate || isoDate.length < 10) return isoDate || "";
+        const parts = isoDate.split("-");
+        const months = t("monthsShort");
+        const mIdx = parseInt(parts[1], 10) - 1;
+        return (months[mIdx] || parts[1]) + " " + parseInt(parts[2], 10) + ", " + parts[0];
+      }
+
+      function formatMonthTitle(ym) {
+        if (ym === "ALL") return t("allMonthsOption");
+        const parts = ym.split("-");
+        const months = t("monthsFull");
+        const mIdx = parseInt(parts[1], 10) - 1;
+        return (months[mIdx] || parts[1]) + " " + parts[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // =========================================================================
+      // 5. APPLY LANGUAGE ACROSS ENTIRE UI
+      // =========================================================================
+      function applyLanguage() {
+        document.documentElement.lang = currentLang === "tw" ? "ak" : "en";
+        document.title = t("appTitle");
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          const val = t(key);
+          if (typeof val === "string") {
+            el.textContent = val;
+          }
+        });
+
+        const toggleBtn = document.getElementById("btn-lang-toggle");
+        if (toggleBtn) {
+          toggleBtn.textContent = t("switchToLabel");
+        }
+
+        const expManageBtn = document.getElementById("btn-toggle-exp-manage");
+        if (expManageBtn) {
+          expManageBtn.textContent = expenseManageMode ? t("btnDoneManaging") : t("btnManageExp");
+        }
+
+        const salesManageBtn = document.getElementById("btn-toggle-sales-manage");
+        if (salesManageBtn) {
+          salesManageBtn.textContent = salesManageMode ? t("btnDoneManaging") : t("btnManageSales");
+        }
+
+        const searchInput = document.getElementById("ledger-search");
+        if (searchInput) {
+          searchInput.placeholder = t("ledgerSearchPlaceholder");
+        }
+
+        updateHeaderSubtitle();
+
+        // Preserve any unsaved numbers currently typed into forms before rebuilding UI
+        const currentExpDate = document.getElementById("expense-date").value || getTodayISO();
+        const currentSalesDate = document.getElementById("sales-date").value || getTodayISO();
+        const expSnapshot = captureExpenseInputs();
+        const salesSnapshot = captureSalesInputs();
+
+        buildExpenseFormUI();
+        restoreExpenseInputs(expSnapshot);
+        document.getElementById("expense-date").value = currentExpDate;
+        recalcExpenseFormTotals();
+
+        buildSalesFormUI();
+        restoreSalesInputs(salesSnapshot);
+        document.getElementById("sales-date").value = currentSalesDate;
+        recalcSalesFormTotals();
+
+        refreshAllViews();
+      }
+
+      function captureExpenseInputs() {
+        const snap = { cats: {}, misc: [] };
+        EXPENSE_CATEGORIES.forEach(function (cat) {
+          snap.cats[cat.id] = {};
+          cat.items.forEach(function (it) {
+            const inp = document.getElementById("exp_" + cat.id + "_" + it.key);
+            if (inp && inp.value !== "") snap.cats[cat.id][it.key] = inp.value;
+          });
+        });
+        document.querySelectorAll("#misc-rows-container .misc-row").forEach(function (row) {
+          snap.misc.push({
+            name: row.querySelector(".misc-name").value,
+            amount: row.querySelector(".misc-amount").value
+          });
+        });
+        return snap;
+      }
+
+      function restoreExpenseInputs(snap) {
+        if (!snap) return;
+        EXPENSE_CATEGORIES.forEach(function (cat) {
+          const cObj = snap.cats[cat.id] || {};
+          cat.items.forEach(function (it) {
+            const inp = document.getElementById("exp_" + cat.id + "_" + it.key);
+            if (inp && cObj[it.key] !== undefined) inp.value = cObj[it.key];
+          });
+        });
+        const miscContainer = document.getElementById("misc-rows-container");
+        if (miscContainer) {
+          miscContainer.innerHTML = "";
+          if (snap.misc && snap.misc.length > 0) {
+            snap.misc.forEach(function (r) { addMiscRow(r.name, r.amount); });
+          } else {
+            addMiscRow("", "");
+          }
+        }
+      }
+
+      function captureSalesInputs() {
+        const snap = {};
+        SALES_DIVISIONS.forEach(function (div) {
+          snap[div.id] = {};
+          div.attendants.forEach(function (att) {
+            const inp = document.getElementById("sales_" + div.id + "_" + att.key);
+            if (inp && inp.value !== "") snap[div.id][att.key] = inp.value;
+          });
+          ["momo", "creditGiven", "debtCollected"].forEach(function (k) {
+            const inp = document.getElementById("sales_" + div.id + "_" + k);
+            if (inp && inp.value !== "") snap[div.id][k] = inp.value;
+          });
+        });
+        return snap;
+      }
+
+      function restoreSalesInputs(snap) {
+        if (!snap) return;
+        SALES_DIVISIONS.forEach(function (div) {
+          const dObj = snap[div.id] || {};
+          div.attendants.forEach(function (att) {
+            const inp = document.getElementById("sales_" + div.id + "_" + att.key);
+            if (inp && dObj[att.key] !== undefined) inp.value = dObj[att.key];
+          });
+          ["momo", "creditGiven", "debtCollected"].forEach(function (k) {
+            const inp = document.getElementById("sales_" + div.id + "_" + k);
+            if (inp && dObj[k] !== undefined) inp.value = dObj[k];
+          });
+        });
+      }
+
+      // =========================================================================
+      // 6. TOAST & CUSTOM MODALS
+      // =========================================================================
+      let toastTimer = null;
+      function showToast(msg, type) {
+        const el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.className = "toast show " + (type || "success");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2800);
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        document.getElementById("confirm-modal-title").textContent = title;
+        document.getElementById("confirm-modal-message").textContent = message;
+        pendingConfirmCallback = onConfirm;
+        document.getElementById("confirm-modal").classList.add("open");
+      }
+
+      function closeConfirm() {
+        pendingConfirmCallback = null;
+        document.getElementById("confirm-modal").classList.remove("open");
+      }
+
+      function openSchemaModal(title, fieldsHtml, onSave) {
+        document.getElementById("schema-modal-title").textContent = title;
+        document.getElementById("schema-modal-fields").innerHTML = fieldsHtml;
+        pendingSchemaSave = onSave;
+        document.getElementById("schema-modal").classList.add("open");
+      }
+
+      function closeSchemaModal() {
+        pendingSchemaSave = null;
+        document.getElementById("schema-modal").classList.remove("open");
+      }
+
+      // =========================================================================
+      // 7. DAY & AGGREGATE CALCULATIONS
+      // =========================================================================
+      function calculateDayStats(entry) {
+        const expCatTotals = { eka_afoforo: 0 };
+        const expByDivision = { shared: 0 };
+        SALES_DIVISIONS.forEach(function (div) {
+          expByDivision[div.id] = 0;
+        });
+
+        let totalExpenses = 0;
+
+        if (entry && entry.expenses) {
+          EXPENSE_CATEGORIES.forEach(function (cat) {
+            const catObj = entry.expenses[cat.id] || {};
+            let sum = 0;
+            cat.items.forEach(function (it) {
+              sum += Number(catObj[it.key]) || 0;
+            });
+            Object.keys(catObj).forEach(function (k) {
+              const exists = cat.items.some(function (it) { return it.key === k; });
+              if (!exists) sum += Number(catObj[k]) || 0;
+            });
+
+            expCatTotals[cat.id] = sum;
+            totalExpenses += sum;
+
+            const divKey = cat.division || "shared";
+            if (Object.prototype.hasOwnProperty.call(expByDivision, divKey)) {
+              expByDivision[divKey] += sum;
+            } else {
+              expByDivision.shared += sum;
+            }
+          });
+
+          if (Array.isArray(entry.expenses.eka_afoforo)) {
+            entry.expenses.eka_afoforo.forEach(function (row) {
+              expCatTotals.eka_afoforo += Number(row.amount) || 0;
+            });
+          }
+          totalExpenses += expCatTotals.eka_afoforo;
+          expByDivision.shared += expCatTotals.eka_afoforo;
+        }
+
+        const salesByDiv = {};
+        SALES_DIVISIONS.forEach(function (div) {
+          salesByDiv[div.id] = 0;
+        });
+
+        let cashSales = 0;
+        let momoSales = 0;
+        let creditGiven = 0;
+        let debtCollected = 0;
+        let totalSales = 0;
+
+        if (entry && entry.sales) {
+          SALES_DIVISIONS.forEach(function (div) {
+            const sObj = entry.sales[div.id] || {};
+            let divCash = 0;
+            div.attendants.forEach(function (att) {
+              divCash += Number(sObj[att.key]) || 0;
+            });
+            Object.keys(sObj).forEach(function (k) {
+              if (k === "momo" || k === "creditGiven" || k === "debtCollected") return;
+              const exists = div.attendants.some(function (att) { return att.key === k; });
+              if (!exists) divCash += Number(sObj[k]) || 0;
+            });
+
+            const divMomo = Number(sObj.momo) || 0;
+            const divCredit = Number(sObj.creditGiven) || 0;
+            const divCollected = Number(sObj.debtCollected) || 0;
+
+            cashSales += divCash;
+            momoSales += divMomo;
+            creditGiven += divCredit;
+            debtCollected += divCollected;
+
+            const divRev = divCash + divMomo + divCredit + divCollected;
+            salesByDiv[div.id] = divRev;
+            totalSales += divRev;
+          });
+        }
+
+        const netProfit = totalSales - totalExpenses;
+
+        return {
+          expCatTotals: expCatTotals,
+          expByDivision: expByDivision,
+          sharedOverhead: expByDivision.shared,
+          totalExpenses: totalExpenses,
+          salesByDiv: salesByDiv,
+          cashSales: cashSales,
+          momoSales: momoSales,
+          creditGiven: creditGiven,
+          debtCollected: debtCollected,
+          totalSales: totalSales,
+          netProfit: netProfit
+        };
+      }
+
+      // =========================================================================
+      // 8. RENDER EXPENSE FORM & SCHEMA EDITOR (TAB 2)
+      // =========================================================================
+      function buildExpenseFormUI() {
+        const wrapper = document.getElementById("expense-categories-wrapper");
+        let html = "";
+
+        EXPENSE_CATEGORIES.forEach(function (cat, idx) {
+          const isOpen = (idx < 2 || expenseManageMode) ? " open" : "";
+          const cName = catLabel(cat);
+          html += '<div class="cat-accordion' + isOpen + '" data-cat-id="' + escapeHtml(cat.id) + '">';
+          html += '  <div class="cat-header-wrap">';
+          html += '    <button type="button" class="cat-header" data-toggle-cat="' + escapeHtml(cat.id) + '">';
+          html += '      <div>';
+          html += '        <span class="cat-name-main">' + escapeHtml(cName) + '</span>';
+          html += '      </div>';
+          html += '      <div class="cat-right">';
+          html += '        <span class="cat-subtotal" id="sub-exp-' + escapeHtml(cat.id) + '">GH₵ 0.00</span>';
+          html += '        <span style="font-size:12px; color:var(--ink-muted);">▼</span>';
+          html += '      </div>';
+          html += '    </button>';
+
+          if (expenseManageMode) {
+            html += '<div style="display:flex; align-items:center; gap:4px; padding-right:10px;">';
+            html += '  <button type="button" class="btn-outline btn-icon-sm" data-edit-exp-cat="' + escapeHtml(cat.id) + '">' + escapeHtml(t("btnEdit")) + '</button>';
+            html += '  <button type="button" class="btn-danger btn-icon-sm" data-del-exp-cat="' + escapeHtml(cat.id) + '">✕</button>';
+            html += '</div>';
+          }
+
+          html += '  </div>';
+          html += '  <div class="cat-body">';
+          html += '    <div class="item-grid">';
+
+          cat.items.forEach(function (item) {
+            const inputId = "exp_" + cat.id + "_" + item.key;
+            html += '<div class="item-field">';
+            html += '  <label class="item-label" for="' + escapeHtml(inputId) + '">' + escapeHtml(itemLabel(item)) + '</label>';
+
+            if (expenseManageMode) {
+              html += '  <div class="item-edit-actions">';
+              html += '    <button type="button" class="btn-outline btn-icon-sm" data-edit-exp-item="' + escapeHtml(cat.id) + ':' + escapeHtml(item.key) + '">' + escapeHtml(t("btnEdit")) + '</button>';
+              html += '    <button type="button" class="btn-danger btn-icon-sm" data-del-exp-item="' + escapeHtml(cat.id) + ':' + escapeHtml(item.key) + '">✕</button>';
+              html += '  </div>';
+            } else {
+              html += '  <div class="currency-input-wrap">';
+              html += '    <span class="currency-prefix">GH₵</span>';
+              html += '    <input type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" id="' + escapeHtml(inputId) + '" data-exp-cat="' + escapeHtml(cat.id) + '" data-exp-key="' + escapeHtml(item.key) + '" />';
+              html += '  </div>';
+            }
+
+            html += '</div>';
+          });
+
+          html += '    </div>';
+          html += '    <div style="margin-top:10px;">';
+          html += '      <button type="button" class="btn-soft-emerald btn-icon-sm" data-add-exp-item="' + escapeHtml(cat.id) + '">' + escapeHtml(t("btnAddItemToFn")(cName)) + '</button>';
+          html += '    </div>';
+          html += '  </div>';
+          html += '</div>';
+        });
+
+        // Miscellaneous Expense Category
+        html += '<div class="cat-accordion open" data-cat-id="eka_afoforo">';
+        html += '  <div class="cat-header-wrap">';
+        html += '    <button type="button" class="cat-header" data-toggle-cat="eka_afoforo">';
+        html += '      <div>';
+        html += '        <span class="cat-name-main">' + escapeHtml(t("miscCatTitle")) + '</span>';
+        html += '      </div>';
+        html += '      <div class="cat-right">';
+        html += '        <span class="cat-subtotal" id="sub-exp-eka_afoforo">GH₵ 0.00</span>';
+        html += '        <span style="font-size:12px; color:var(--ink-muted);">▼</span>';
+        html += '      </div>';
+        html += '    </button>';
+        html += '  </div>';
+        html += '  <div class="cat-body">';
+        html += '    <div id="misc-rows-container"></div>';
+        html += '    <button type="button" id="btn-add-misc-row" class="btn-soft-emerald btn-block" style="margin-top:6px;">' + escapeHtml(t("btnAddMiscRow")) + '</button>';
+        html += '  </div>';
+        html += '</div>';
+
+        wrapper.innerHTML = html;
+      }
+
+      function addMiscRow(name, amount) {
+        const container = document.getElementById("misc-rows-container");
+        if (!container) return;
+        const row = document.createElement("div");
+        row.className = "misc-row";
+        row.innerHTML =
+          '<input type="text" class="misc-name" placeholder="' + escapeHtml(t("miscPlaceholder")) + '" value="' + escapeHtml(name || "") + '" />' +
+          '<div class="currency-input-wrap">' +
+          '  <span class="currency-prefix">GH₵</span>' +
+          '  <input type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" class="misc-amount" value="' + (amount ? Number(amount) : "") + '" />' +
+          '</div>' +
+          '<button type="button" class="btn-danger remove-misc-btn" aria-label="Remove">✕</button>';
+        container.appendChild(row);
+      }
+
+      function recalcExpenseFormTotals() {
+        let grand = 0;
+
+        EXPENSE_CATEGORIES.forEach(function (cat) {
+          let sub = 0;
+          cat.items.forEach(function (item) {
+            const inp = document.getElementById("exp_" + cat.id + "_" + item.key);
+            if (inp) sub += Number(inp.value) || 0;
+          });
+          const badge = document.getElementById("sub-exp-" + cat.id);
+          if (badge) badge.textContent = formatGHS(sub);
+          grand += sub;
+        });
+
+        let miscSub = 0;
+        document.querySelectorAll("#misc-rows-container .misc-amount").forEach(function (inp) {
+          miscSub += Number(inp.value) || 0;
+        });
+        const miscBadge = document.getElementById("sub-exp-eka_afoforo");
+        if (miscBadge) miscBadge.textContent = formatGHS(miscSub);
+        grand += miscSub;
+
+        document.getElementById("expense-grand-total").textContent = formatGHS(grand);
+      }
+
+      function loadExpenseFormForDate(dateStr) {
+        document.getElementById("expense-date").value = dateStr;
+        const entry = ledgerData[dateStr] || null;
+
+        EXPENSE_CATEGORIES.forEach(function (cat) {
+          const catObj = (entry && entry.expenses && entry.expenses[cat.id]) || {};
+          cat.items.forEach(function (item) {
+            const inp = document.getElementById("exp_" + cat.id + "_" + item.key);
+            if (inp) {
+              const val = Number(catObj[item.key]);
+              inp.value = val > 0 ? val : "";
+            }
+          });
+        });
+
+        const miscContainer = document.getElementById("misc-rows-container");
+        if (miscContainer) {
+          miscContainer.innerHTML = "";
+          const miscList = (entry && entry.expenses && Array.isArray(entry.expenses.eka_afoforo)) ? entry.expenses.eka_afoforo : [];
+          if (miscList.length > 0) {
+            miscList.forEach(function (r) {
+              addMiscRow(r.name, r.amount);
+            });
+          } else {
+            addMiscRow("", "");
+          }
+        }
+
+        recalcExpenseFormTotals();
+      }
+
+      function clearExpenseFormInputs() {
+        document.querySelectorAll("#expense-categories-wrapper input[type='number']").forEach(function (inp) {
+          inp.value = "";
+        });
+        const miscContainer = document.getElementById("misc-rows-container");
+        if (miscContainer) {
+          miscContainer.innerHTML = "";
+          addMiscRow("", "");
+        }
+        recalcExpenseFormTotals();
+      }
+
+      function saveExpenseForm() {
+        const dateStr = document.getElementById("expense-date").value || getTodayISO();
+        if (!ledgerData[dateStr]) {
+          ledgerData[dateStr] = { date: dateStr, expenses: {}, sales: {} };
+        }
+
+        const existingExpenses = ledgerData[dateStr].expenses || {};
+        const expensesObj = { eka_afoforo: [] };
+
+        EXPENSE_CATEGORIES.forEach(function (cat) {
+          expensesObj[cat.id] = {};
+          cat.items.forEach(function (item) {
+            const inp = document.getElementById("exp_" + cat.id + "_" + item.key);
+            const val = inp ? (Number(inp.value) || 0) : (Number((existingExpenses[cat.id] || {})[item.key]) || 0);
+            if (val > 0) {
+              expensesObj[cat.id][item.key] = val;
+            }
+          });
+        });
+
+        document.querySelectorAll("#misc-rows-container .misc-row").forEach(function (row) {
+          const name = row.querySelector(".misc-name").value.trim();
+          const amount = Number(row.querySelector(".misc-amount").value) || 0;
+          if (amount > 0) {
+            expensesObj.eka_afoforo.push({
+              name: name || t("miscDefaultName"),
+              amount: amount
+            });
+          }
+        });
+
+        ledgerData[dateStr].expenses = expensesObj;
+        saveLedger();
+        refreshAllViews();
+        showToast(t("toastSavedExpensesFn")(formatDisplayDate(dateStr)), "success");
+      }
+
+      // =========================================================================
+      // 9. RENDER SALES FORM & SCHEMA EDITOR (TAB 3)
+      // =========================================================================
+      function buildSalesFormUI() {
+        const wrapper = document.getElementById("sales-sections-wrapper");
+        let html = "";
+
+        SALES_DIVISIONS.forEach(function (div) {
+          html += '<div class="card">';
+          html += '  <div class="card-header">';
+          html += '    <div>';
+          html += '      <h3 class="card-title">' + escapeHtml(divLabel(div)) + '</h3>';
+          html += '      <p class="card-subtitle">' + escapeHtml(buildDivisionSubtitle(div)) + '</p>';
+          html += '    </div>';
+          html += '    <div style="display:flex; align-items:center; gap:6px;">';
+          html += '      <span class="cat-subtotal" id="sub-sales-' + escapeHtml(div.id) + '">GH₵ 0.00</span>';
+          if (salesManageMode) {
+            html += '    <button type="button" class="btn-outline btn-icon-sm" data-edit-sales-div="' + escapeHtml(div.id) + '">' + escapeHtml(t("btnEdit")) + '</button>';
+            if (SALES_DIVISIONS.length > 1) {
+              html += '  <button type="button" class="btn-danger btn-icon-sm" data-del-sales-div="' + escapeHtml(div.id) + '">✕</button>';
+            }
+          }
+          html += '    </div>';
+          html += '  </div>';
+          html += '  <div class="item-grid">';
+
+          div.attendants.forEach(function (att) {
+            const id = "sales_" + div.id + "_" + att.key;
+            html += '<div class="item-field">';
+            html += '  <label class="item-label" for="' + escapeHtml(id) + '">' + escapeHtml(formatAttendantLabel(att.label)) + '<small>' + escapeHtml(t("attendantSub")) + '</small></label>';
+            if (salesManageMode) {
+              html += '  <div class="item-edit-actions">';
+              html += '    <button type="button" class="btn-outline btn-icon-sm" data-edit-att="' + escapeHtml(div.id) + ':' + escapeHtml(att.key) + '">' + escapeHtml(t("btnEdit")) + '</button>';
+              html += '    <button type="button" class="btn-danger btn-icon-sm" data-del-att="' + escapeHtml(div.id) + ':' + escapeHtml(att.key) + '">✕</button>';
+              html += '  </div>';
+            } else {
+              html += '  <div class="currency-input-wrap"><span class="currency-prefix">GH₵</span><input type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" id="' + escapeHtml(id) + '" /></div>';
+            }
+            html += '</div>';
+          });
+
+          if (!salesManageMode) {
+            const momoId = "sales_" + div.id + "_momo";
+            html += '<div class="item-field">';
+            html += '  <label class="item-label" for="' + escapeHtml(momoId) + '">' + escapeHtml(t("momoLabel")) + '<small>' + escapeHtml(t("momoSub")) + '</small></label>';
+            html += '  <div class="currency-input-wrap"><span class="currency-prefix">GH₵</span><input type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" id="' + escapeHtml(momoId) + '" /></div>';
+            html += '</div>';
+
+            const creditId = "sales_" + div.id + "_creditGiven";
+            html += '<div class="item-field">';
+            html += '  <label class="item-label" for="' + escapeHtml(creditId) + '">' + escapeHtml(t("creditGivenLabel")) + '<small>' + escapeHtml(t("creditGivenSub")) + '</small></label>';
+            html += '  <div class="currency-input-wrap"><span class="currency-prefix">GH₵</span><input type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" id="' + escapeHtml(creditId) + '" /></div>';
+            html += '</div>';
+
+            const collId = "sales_" + div.id + "_debtCollected";
+            html += '<div class="item-field">';
+            html += '  <label class="item-label" for="' + escapeHtml(collId) + '">' + escapeHtml(t("debtCollectedLabel")) + '<small>' + escapeHtml(t("debtCollectedSub")) + '</small></label>';
+            html += '  <div class="currency-input-wrap"><span class="currency-prefix">GH₵</span><input type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" id="' + escapeHtml(collId) + '" /></div>';
+            html += '</div>';
+          }
+
+          html += '  </div>';
+          html += '  <div style="margin-top:10px;">';
+          html += '    <button type="button" class="btn-soft-emerald btn-icon-sm" data-add-att="' + escapeHtml(div.id) + '">' + escapeHtml(t("btnAddAttendant")) + '</button>';
+          html += '  </div>';
+          html += '</div>';
+        });
+
+        wrapper.innerHTML = html;
+      }
+
+      function recalcSalesFormTotals() {
+        let totalCash = 0;
+        let totalMomo = 0;
+        let totalCredit = 0;
+        let totalCollected = 0;
+        let grand = 0;
+
+        SALES_DIVISIONS.forEach(function (div) {
+          let divCash = 0;
+          div.attendants.forEach(function (att) {
+            const inp = document.getElementById("sales_" + div.id + "_" + att.key);
+            divCash += inp ? (Number(inp.value) || 0) : 0;
+          });
+          const momoEl = document.getElementById("sales_" + div.id + "_momo");
+          const credEl = document.getElementById("sales_" + div.id + "_creditGiven");
+          const collEl = document.getElementById("sales_" + div.id + "_debtCollected");
+
+          const divMomo = momoEl ? (Number(momoEl.value) || 0) : 0;
+          const divCredit = credEl ? (Number(credEl.value) || 0) : 0;
+          const divColl = collEl ? (Number(collEl.value) || 0) : 0;
+
+          const divTotal = divCash + divMomo + divCredit + divColl;
+          const subBadge = document.getElementById("sub-sales-" + div.id);
+          if (subBadge) subBadge.textContent = formatGHS(divTotal);
+
+          totalCash += divCash;
+          totalMomo += divMomo;
+          totalCredit += divCredit;
+          totalCollected += divColl;
+          grand += divTotal;
+        });
+
+        document.getElementById("sales-live-cash").textContent = formatGHS(totalCash);
+        document.getElementById("sales-live-momo").textContent = formatGHS(totalMomo);
+        document.getElementById("sales-live-credit").textContent = formatGHS(totalCredit);
+        document.getElementById("sales-live-collected").textContent = formatGHS(totalCollected);
+        document.getElementById("sales-grand-total").textContent = formatGHS(grand);
+      }
+
+      function loadSalesFormForDate(dateStr) {
+        document.getElementById("sales-date").value = dateStr;
+        const entry = ledgerData[dateStr] || null;
+
+        SALES_DIVISIONS.forEach(function (div) {
+          const sObj = (entry && entry.sales && entry.sales[div.id]) || {};
+          div.attendants.forEach(function (att) {
+            const inp = document.getElementById("sales_" + div.id + "_" + att.key);
+            if (inp) inp.value = Number(sObj[att.key]) > 0 ? Number(sObj[att.key]) : "";
+          });
+          const momoEl = document.getElementById("sales_" + div.id + "_momo");
+          const credEl = document.getElementById("sales_" + div.id + "_creditGiven");
+          const collEl = document.getElementById("sales_" + div.id + "_debtCollected");
+          if (momoEl) momoEl.value = Number(sObj.momo) > 0 ? Number(sObj.momo) : "";
+          if (credEl) credEl.value = Number(sObj.creditGiven) > 0 ? Number(sObj.creditGiven) : "";
+          if (collEl) collEl.value = Number(sObj.debtCollected) > 0 ? Number(sObj.debtCollected) : "";
+        });
+
+        recalcSalesFormTotals();
+      }
+
+      function clearSalesFormInputs() {
+        document.querySelectorAll("#sales-sections-wrapper input[type='number']").forEach(function (inp) {
+          inp.value = "";
+        });
+        recalcSalesFormTotals();
+      }
+
+      function saveSalesForm() {
+        const dateStr = document.getElementById("sales-date").value || getTodayISO();
+        if (!ledgerData[dateStr]) {
+          ledgerData[dateStr] = { date: dateStr, expenses: {}, sales: {} };
+        }
+
+        const existingSales = ledgerData[dateStr].sales || {};
+        const salesObj = {};
+        SALES_DIVISIONS.forEach(function (div) {
+          const prevDiv = existingSales[div.id] || {};
+          const momoEl = document.getElementById("sales_" + div.id + "_momo");
+          const credEl = document.getElementById("sales_" + div.id + "_creditGiven");
+          const collEl = document.getElementById("sales_" + div.id + "_debtCollected");
+
+          const dObj = {
+            momo: momoEl ? (Number(momoEl.value) || 0) : (Number(prevDiv.momo) || 0),
+            creditGiven: credEl ? (Number(credEl.value) || 0) : (Number(prevDiv.creditGiven) || 0),
+            debtCollected: collEl ? (Number(collEl.value) || 0) : (Number(prevDiv.debtCollected) || 0)
+          };
+          div.attendants.forEach(function (att) {
+            const inp = document.getElementById("sales_" + div.id + "_" + att.key);
+            dObj[att.key] = inp ? (Number(inp.value) || 0) : (Number(prevDiv[att.key]) || 0);
+          });
+          salesObj[div.id] = dObj;
+        });
+
+        ledgerData[dateStr].sales = salesObj;
+        saveLedger();
+        refreshAllViews();
+        showToast(t("toastSavedSalesFn")(formatDisplayDate(dateStr)), "success");
+      }
+
+      // =========================================================================
+      // 10. MONTHLY OVERVIEW RENDERING (TAB 1)
+      // =========================================================================
+      function populateMonthSelector() {
+        const select = document.getElementById("overview-month-select");
+        const prevVal = select.value;
+        const monthSet = {};
+
+        Object.keys(ledgerData).forEach(function (d) {
+          if (d && d.length >= 7) {
+            monthSet[d.slice(0, 7)] = true;
+          }
+        });
+
+        const currentYM = getTodayISO().slice(0, 7);
+        monthSet[currentYM] = true;
+
+        const sortedMonths = Object.keys(monthSet).sort().reverse();
+        let optionsHtml = "";
+        sortedMonths.forEach(function (ym) {
+          optionsHtml += '<option value="' + ym + '">' + escapeHtml(formatMonthTitle(ym)) + '</option>';
+        });
+        optionsHtml += '<option value="ALL">' + escapeHtml(t("allMonthsOption")) + '</option>';
+        select.innerHTML = optionsHtml;
+
+        if (prevVal && (prevVal === "ALL" || monthSet[prevVal])) {
+          select.value = prevVal;
+        } else {
+          const dataDates = Object.keys(ledgerData).sort().reverse();
+          select.value = dataDates.length > 0 ? dataDates[0].slice(0, 7) : currentYM;
+        }
+      }
+
+      function renderMonthlyOverview() {
+        const selectedMonth = document.getElementById("overview-month-select").value || "ALL";
+        const allDates = Object.keys(ledgerData).sort();
+        const filteredDates = allDates.filter(function (d) {
+          return selectedMonth === "ALL" || d.indexOf(selectedMonth) === 0;
+        });
+
+        let sumSales = 0;
+        let sumExpenses = 0;
+        let sumCreditGiven = 0;
+        let sumDebtCollected = 0;
+
+        const divSalesTotals = {};
+        const divExpTotals = { shared: 0 };
+        SALES_DIVISIONS.forEach(function (div) {
+          divSalesTotals[div.id] = 0;
+          divExpTotals[div.id] = 0;
+        });
+
+        const itemTotals = {};
+        const dailyRows = [];
+
+        filteredDates.forEach(function (d) {
+          const entry = ledgerData[d];
+          const st = calculateDayStats(entry);
+          sumSales += st.totalSales;
+          sumExpenses += st.totalExpenses;
+          sumCreditGiven += st.creditGiven;
+          sumDebtCollected += st.debtCollected;
+
+          SALES_DIVISIONS.forEach(function (div) {
+            divSalesTotals[div.id] += st.salesByDiv[div.id] || 0;
+            divExpTotals[div.id] += st.expByDivision[div.id] || 0;
+          });
+          divExpTotals.shared += st.expByDivision.shared || 0;
+
+          if (entry && entry.expenses) {
+            EXPENSE_CATEGORIES.forEach(function (cat) {
+              const cObj = entry.expenses[cat.id] || {};
+              cat.items.forEach(function (it) {
+                const v = Number(cObj[it.key]) || 0;
+                if (v > 0) {
+                  const label = itemLabel(it) + " (" + catLabel(cat).split(" ")[0] + ")";
+                  itemTotals[label] = (itemTotals[label] || 0) + v;
+                }
+              });
+            });
+            if (Array.isArray(entry.expenses.eka_afoforo)) {
+              entry.expenses.eka_afoforo.forEach(function (r) {
+                const v = Number(r.amount) || 0;
+                if (v > 0) {
+                  const label = (r.name || t("miscDefaultName")) + " (" + t("miscCatTitle") + ")";
+                  itemTotals[label] = (itemTotals[label] || 0) + v;
+                }
+              });
+            }
+          }
+
+          dailyRows.push({
+            date: d,
+            sales: st.totalSales,
+            expenses: st.totalExpenses
+          });
+        });
+
+        const net = sumSales - sumExpenses;
+        const creditBalance = sumCreditGiven - sumDebtCollected;
+
+        document.getElementById("kpi-sales").textContent = formatGHS(sumSales);
+        document.getElementById("kpi-sales-sub").textContent = t("kpiSalesSubFn")(filteredDates.length);
+        document.getElementById("kpi-expenses").textContent = formatGHS(sumExpenses);
+
+        const netEl = document.getElementById("kpi-net");
+        const netBadge = document.getElementById("kpi-net-badge");
+        netEl.textContent = formatGHS(net);
+
+        if (net > 0) {
+          netEl.className = "kpi-value text-emerald";
+          netBadge.className = "badge badge-profit";
+          netBadge.textContent = t("statusProfit");
+        } else if (net < 0) {
+          netEl.className = "kpi-value text-crimson";
+          netBadge.className = "badge badge-loss";
+          netBadge.textContent = t("statusLoss");
+        } else {
+          netEl.className = "kpi-value";
+          netBadge.className = "badge badge-neutral";
+          netBadge.textContent = t("statusEven");
+        }
+
+        document.getElementById("kpi-credit").textContent = formatGHS(creditBalance);
+        document.getElementById("kpi-credit-sub").textContent =
+          t("kpiCreditSubFn")(formatGHS(sumCreditGiven), formatGHS(sumDebtCollected));
+
+        // Render Dynamic Food Line Bar Chart
+        const lines = SALES_DIVISIONS.map(function (div) {
+          return {
+            name: divLabel(div),
+            sales: divSalesTotals[div.id] || 0,
+            exp: divExpTotals[div.id] || 0,
+            isShared: false
+          };
+        });
+        lines.push({
+          name: t("sharedOverheadName"),
+          sales: 0,
+          exp: divExpTotals.shared || 0,
+          isShared: true
+        });
+
+        let maxFoodVal = 1;
+        lines.forEach(function (l) {
+          if (l.sales > maxFoodVal) maxFoodVal = l.sales;
+          if (l.exp > maxFoodVal) maxFoodVal = l.exp;
+        });
+
+        let foodChartHtml = "";
+        lines.forEach(function (l) {
+          const sPct = Math.round((l.sales / maxFoodVal) * 100);
+          const ePct = Math.round((l.exp / maxFoodVal) * 100);
+          foodChartHtml += '<div class="chart-group">';
+          foodChartHtml += '  <div class="chart-row-header">';
+          foodChartHtml += '    <span>' + escapeHtml(l.name) + '</span>';
+          foodChartHtml += '    <span style="font-size:12px;"><span class="text-emerald">' + formatGHS(l.sales) + '</span> / <span class="text-amber">' + formatGHS(l.exp) + '</span></span>';
+          foodChartHtml += '  </div>';
+          if (!l.isShared) {
+            foodChartHtml += '  <div class="bar-track"><div class="bar-fill-sales" style="width:' + sPct + '%"></div></div>';
+          }
+          foodChartHtml += '  <div class="bar-track"><div class="bar-fill-expense" style="width:' + ePct + '%"></div></div>';
+          foodChartHtml += '</div>';
+        });
+        document.getElementById("foodline-chart-container").innerHTML = foodChartHtml;
+
+        // Render Daily Activity Chart
+        const dailyContainer = document.getElementById("daily-chart-container");
+        if (dailyRows.length === 0) {
+          dailyContainer.innerHTML = '<div class="empty-state">' + escapeHtml(t("emptyMonthData")) + '</div>';
+        } else {
+          let maxDaily = 1;
+          dailyRows.forEach(function (r) {
+            if (r.sales > maxDaily) maxDaily = r.sales;
+            if (r.expenses > maxDaily) maxDaily = r.expenses;
+          });
+          let dailyHtml = "";
+          dailyRows.slice().reverse().forEach(function (r) {
+            const sPct = Math.round((r.sales / maxDaily) * 100);
+            const ePct = Math.round((r.expenses / maxDaily) * 100);
+            dailyHtml += '<div class="chart-group">';
+            dailyHtml += '  <div class="chart-row-header">';
+            dailyHtml += '    <span>' + escapeHtml(formatDisplayDate(r.date)) + '</span>';
+            dailyHtml += '    <span style="font-size:12px;"><span class="text-emerald">' + escapeHtml(t("legendSales")) + ': ' + formatGHS(r.sales) + '</span> • <span class="text-amber">' + escapeHtml(t("legendExpenses")) + ': ' + formatGHS(r.expenses) + '</span></span>';
+            dailyHtml += '  </div>';
+            dailyHtml += '  <div class="bar-track"><div class="bar-fill-sales" style="width:' + sPct + '%"></div></div>';
+            dailyHtml += '  <div class="bar-track"><div class="bar-fill-expense" style="width:' + ePct + '%"></div></div>';
+            dailyHtml += '</div>';
+          });
+          dailyContainer.innerHTML = dailyHtml;
+        }
+
+        // Render Top 5 Expense Items
+        const topContainer = document.getElementById("top-expenses-container");
+        const sortedItems = Object.keys(itemTotals)
+          .map(function (k) { return { name: k, amount: itemTotals[k] }; })
+          .sort(function (a, b) { return b.amount - a.amount; })
+          .slice(0, 5);
+
+        if (sortedItems.length === 0) {
+          topContainer.innerHTML = '<div class="empty-state">' + escapeHtml(t("emptyTopExpenses")) + '</div>';
+        } else {
+          const topMax = sortedItems[0].amount || 1;
+          let topHtml = "";
+          sortedItems.forEach(function (it, i) {
+            const pct = Math.round((it.amount / topMax) * 100);
+            topHtml += '<div class="chart-group">';
+            topHtml += '  <div class="chart-row-header">';
+            topHtml += '    <span>' + (i + 1) + '. ' + escapeHtml(it.name) + '</span>';
+            topHtml += '    <span class="text-amber">' + formatGHS(it.amount) + '</span>';
+            topHtml += '  </div>';
+            topHtml += '  <div class="bar-track"><div class="bar-fill-expense" style="width:' + pct + '%"></div></div>';
+            topHtml += '</div>';
+          });
+          topContainer.innerHTML = topHtml;
+        }
+      }
+
+      // =========================================================================
+      // 11. DAILY MATRIX & CHRONOLOGICAL LEDGER (TAB 4)
+      // =========================================================================
+      function renderSingleDayMatrix(dateStr) {
+        document.getElementById("inspector-date").value = dateStr;
+        const entry = ledgerData[dateStr] || null;
+        const st = calculateDayStats(entry);
+
+        const rows = SALES_DIVISIONS.map(function (div) {
+          const exp = st.expByDivision[div.id] || 0;
+          const sal = st.salesByDiv[div.id] || 0;
+          return {
+            name: divLabel(div),
+            exp: exp,
+            sales: sal,
+            net: sal - exp
+          };
+        });
+
+        rows.push({
+          name: t("sharedOverheadName"),
+          exp: st.sharedOverhead,
+          sales: 0,
+          net: -st.sharedOverhead
+        });
+
+        let tbodyHtml = "";
+        rows.forEach(function (r) {
+          const netCls = r.net > 0 ? "text-emerald" : (r.net < 0 ? "text-crimson" : "");
+          tbodyHtml += "<tr>";
+          tbodyHtml += "  <td><strong>" + escapeHtml(r.name) + "</strong></td>";
+          tbodyHtml += '  <td class="num text-amber">' + formatGHS(r.exp) + "</td>";
+          tbodyHtml += '  <td class="num text-emerald">' + formatGHS(r.sales) + "</td>";
+          tbodyHtml += '  <td class="num ' + netCls + '"><strong>' + formatGHS(r.net) + "</strong></td>";
+          tbodyHtml += "</tr>";
+        });
+
+        const totalNetCls = st.netProfit > 0 ? "text-emerald" : (st.netProfit < 0 ? "text-crimson" : "");
+        tbodyHtml += '<tr class="total-row">';
+        tbodyHtml += "  <td>" + escapeHtml(t("totalRowPrefix")) + " (" + escapeHtml(formatDisplayDate(dateStr)) + ")</td>";
+        tbodyHtml += '  <td class="num text-amber">' + formatGHS(st.totalExpenses) + "</td>";
+        tbodyHtml += '  <td class="num text-emerald">' + formatGHS(st.totalSales) + "</td>";
+        tbodyHtml += '  <td class="num ' + totalNetCls + '">' + formatGHS(st.netProfit) + "</td>";
+        tbodyHtml += "</tr>";
+
+        document.getElementById("matrix-tbody").innerHTML = tbodyHtml;
+
+        const rxBox = document.getElementById("reaction-cell-box");
+        if (!entry) {
+          rxBox.style.background = "var(--cream-dark)";
+          rxBox.style.color = "var(--ink-muted)";
+          rxBox.textContent = t("rxNoRecordsFn")(formatDisplayDate(dateStr));
+        } else if (st.netProfit > 0) {
+          rxBox.style.background = "var(--emerald-light)";
+          rxBox.style.color = "var(--emerald)";
+          rxBox.textContent = t("rxProfitFn")(formatGHS(st.netProfit));
+        } else if (st.netProfit < 0) {
+          rxBox.style.background = "var(--crimson-light)";
+          rxBox.style.color = "var(--crimson)";
+          rxBox.textContent = t("rxLossFn")(formatGHS(Math.abs(st.netProfit)));
+        } else {
+          rxBox.style.background = "var(--amber-light)";
+          rxBox.style.color = "var(--amber)";
+          rxBox.textContent = t("rxEven");
+        }
+      }
+
+      function renderLedgerList() {
+        const query = (document.getElementById("ledger-search").value || "").trim().toLowerCase();
+        const container = document.getElementById("ledger-list-container");
+        const dates = Object.keys(ledgerData).sort().reverse();
+
+        const matched = dates.filter(function (d) {
+          if (!query) return true;
+          const display = formatDisplayDate(d).toLowerCase();
+          const rawStr = JSON.stringify(ledgerData[d]).toLowerCase();
+          return d.indexOf(query) !== -1 || display.indexOf(query) !== -1 || rawStr.indexOf(query) !== -1;
+        });
+
+        if (matched.length === 0) {
+          container.innerHTML = '<div class="empty-state">' + escapeHtml(t("emptyLedgerSearch")) + '</div>';
+          return;
+        }
+
+        let html = "";
+        matched.forEach(function (d) {
+          const st = calculateDayStats(ledgerData[d]);
+          let badgeClass = "badge-neutral";
+          let badgeText = t("statusEven");
+          let netCls = "";
+          if (st.netProfit > 0) {
+            badgeClass = "badge-profit";
+            badgeText = t("statusProfit");
+            netCls = "text-emerald";
+          } else if (st.netProfit < 0) {
+            badgeClass = "badge-loss";
+            badgeText = t("statusLoss");
+            netCls = "text-crimson";
+          }
+
+          html += '<div class="ledger-entry-card">';
+          html += '  <div class="ledger-entry-top">';
+          html += '    <div><strong style="font-size:15px;">' + escapeHtml(formatDisplayDate(d)) + '</strong> <span style="font-size:11px; color:var(--ink-light);">(' + d + ')</span></div>';
+          html += '    <span class="badge ' + badgeClass + '">' + escapeHtml(badgeText) + '</span>';
+          html += '  </div>';
+          html += '  <div class="ledger-entry-stats">';
+          html += '    <div><span class="kpi-sub">' + escapeHtml(t("cardExpLabel")) + '</span><strong class="text-amber">' + formatGHS(st.totalExpenses) + '</strong></div>';
+          html += '    <div><span class="kpi-sub">' + escapeHtml(t("cardSalesLabel")) + '</span><strong class="text-emerald">' + formatGHS(st.totalSales) + '</strong></div>';
+          html += '    <div><span class="kpi-sub">' + escapeHtml(t("cardNetLabel")) + '</span><strong class="' + netCls + '">' + formatGHS(st.netProfit) + '</strong></div>';
+          html += '  </div>';
+          html += '  <div class="ledger-entry-actions">';
+          html += '    <button type="button" class="btn-outline" data-action="receipt" data-date="' + d + '">' + escapeHtml(t("btnReceipt")) + '</button>';
+          html += '    <button type="button" class="btn-soft-emerald" data-action="edit-exp" data-date="' + d + '">' + escapeHtml(t("btnEditExp")) + '</button>';
+          html += '    <button type="button" class="btn-soft-emerald" data-action="edit-sales" data-date="' + d + '">' + escapeHtml(t("btnEditSales")) + '</button>';
+          html += '    <button type="button" class="btn-danger" data-action="delete" data-date="' + d + '">' + escapeHtml(t("btnDelete")) + '</button>';
+          html += '  </div>';
+          html += '</div>';
+        });
+
+        container.innerHTML = html;
+      }
+
+      function openReceiptModal(dateStr) {
+        const entry = ledgerData[dateStr];
+        if (!entry) return;
+        const st = calculateDayStats(entry);
+
+        document.getElementById("receipt-modal-title").textContent = t("receiptTitlePrefix") + formatDisplayDate(dateStr);
+        let html = '<div style="background:var(--cream); padding:10px; border-radius:10px; margin-bottom:12px;">';
+        html += '  <div><strong>' + escapeHtml(t("receiptSalesLabel")) + '</strong> <span class="text-emerald">' + formatGHS(st.totalSales) + '</span></div>';
+        html += '  <div><strong>' + escapeHtml(t("receiptExpensesLabel")) + '</strong> <span class="text-amber">' + formatGHS(st.totalExpenses) + '</span></div>';
+        html += '  <div><strong>' + escapeHtml(t("receiptNetLabel")) + '</strong> <strong>' + formatGHS(st.netProfit) + '</strong></div>';
+        html += '</div>';
+
+        html += '<h4 style="margin:10px 0 6px 0; font-size:14px;">' + escapeHtml(t("receiptItemizedExp")) + '</h4>';
+        let hasExp = false;
+        EXPENSE_CATEGORIES.forEach(function (cat) {
+          const catObj = (entry.expenses && entry.expenses[cat.id]) || {};
+          const lines = [];
+          cat.items.forEach(function (it) {
+            const v = Number(catObj[it.key]) || 0;
+            if (v > 0) lines.push(escapeHtml(itemLabel(it)) + ": <strong>" + formatGHS(v) + "</strong>");
+          });
+          if (lines.length > 0) {
+            hasExp = true;
+            html += '<div style="margin-bottom:8px; font-size:13px;">';
+            html += '  <div style="font-weight:700; color:var(--emerald);">' + escapeHtml(catLabel(cat)) + ' (' + formatGHS(st.expCatTotals[cat.id]) + ')</div>';
+            html += '  <div style="color:var(--ink-muted);">' + lines.join(" • ") + '</div>';
+            html += '</div>';
+          }
+        });
+
+        if (entry.expenses && Array.isArray(entry.expenses.eka_afoforo) && entry.expenses.eka_afoforo.length > 0) {
+          hasExp = true;
+          const mLines = entry.expenses.eka_afoforo.map(function (r) {
+            return escapeHtml(r.name) + ": <strong>" + formatGHS(r.amount) + "</strong>";
+          });
+          html += '<div style="margin-bottom:8px; font-size:13px;">';
+          html += '  <div style="font-weight:700; color:var(--emerald);">' + escapeHtml(t("miscCatTitle")) + ' (' + formatGHS(st.expCatTotals.eka_afoforo) + ')</div>';
+          html += '  <div style="color:var(--ink-muted);">' + mLines.join(" • ") + '</div>';
+          html += '</div>';
+        }
+        if (!hasExp) {
+          html += '<p style="font-size:13px; color:var(--ink-light);">' + escapeHtml(t("receiptNoExp")) + '</p>';
+        }
+
+        html += '<h4 style="margin:12px 0 6px 0; font-size:14px;">' + escapeHtml(t("receiptSalesBreakdown")) + '</h4>';
+        SALES_DIVISIONS.forEach(function (div) {
+          const sObj = (entry.sales && entry.sales[div.id]) || {};
+          const sLines = [];
+          div.attendants.forEach(function (att) {
+            const v = Number(sObj[att.key]) || 0;
+            if (v > 0) sLines.push(escapeHtml(formatAttendantLabel(att.label)) + ": " + formatGHS(v));
+          });
+          if (Number(sObj.momo) > 0) sLines.push(escapeHtml(t("momoLabel")) + ": " + formatGHS(sObj.momo));
+          if (Number(sObj.creditGiven) > 0) sLines.push(escapeHtml(t("receiptCreditShort")) + ": " + formatGHS(sObj.creditGiven));
+          if (Number(sObj.debtCollected) > 0) sLines.push(escapeHtml(t("receiptCollectedShort")) + ": " + formatGHS(sObj.debtCollected));
+
+          html += '<div style="font-size:13px; margin-bottom:6px;">';
+          html += '  <strong>' + escapeHtml(divLabel(div)) + ':</strong> ';
+          html += sLines.length > 0 ? sLines.join(" • ") : '<span style="color:var(--ink-light);">GH₵ 0.00</span>';
+          html += '</div>';
+        });
+
+        document.getElementById("receipt-modal-body").innerHTML = html;
+        document.getElementById("receipt-modal").classList.add("open");
+      }
+
+      // =========================================================================
+      // 12. NATIVE FILE BACKUP & RESTORE BRIDGE
+      // =========================================================================
+      function buildFullBackupPayload() {
+        return JSON.stringify({
+          app: "Adwuma ho Akontaabu",
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          ledger: ledgerData,
+          schema: {
+            expenseCategories: EXPENSE_CATEGORIES,
+            salesDivisions: SALES_DIVISIONS
+          }
+        }, null, 2);
+      }
+
+      function applyRestoredBackupJson(jsonText) {
+        const parsed = JSON.parse(jsonText);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          throw new Error("Invalid backup structure");
+        }
+
+        if (parsed.ledger && typeof parsed.ledger === "object" && !Array.isArray(parsed.ledger)) {
+          ledgerData = parsed.ledger;
+          if (parsed.schema && Array.isArray(parsed.schema.expenseCategories) && Array.isArray(parsed.schema.salesDivisions)) {
+            EXPENSE_CATEGORIES = parsed.schema.expenseCategories;
+            SALES_DIVISIONS = parsed.schema.salesDivisions;
+            saveSchema();
+          }
+        } else {
+          ledgerData = parsed;
+        }
+
+        saveLedger();
+        buildExpenseFormUI();
+        buildSalesFormUI();
+        refreshAllViews();
+        loadExpenseFormForDate(document.getElementById("expense-date").value || getTodayISO());
+        loadSalesFormForDate(document.getElementById("sales-date").value || getTodayISO());
+        showToast(t("toastBackupRestored"), "success");
+      }
+
+      window.onNativeBackupSaved = function (ok) {
+        showToast(t("toastBackupSaved"), ok ? "success" : "error");
+      };
+
+      window.onNativeBackupLoaded = function (base64Str) {
+        try {
+          const binary = atob(base64Str);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            bytes[i] = binary.charCodeAt(i);
+          }
+          const jsonText = new TextDecoder("utf-8").decode(bytes);
+          applyRestoredBackupJson(jsonText);
+        } catch (err) {
+          showToast(t("toastBackupReadError") + err.message, "error");
+        }
+      };
+
+      // =========================================================================
+      // 13. NAVIGATION & GLOBAL REFRESH
+      // =========================================================================
+      function switchTab(tabName) {
+        document.querySelectorAll(".tab-view").forEach(function (sec) {
+          sec.classList.remove("active");
+        });
+        const target = document.getElementById("tab-" + tabName);
+        if (target) target.classList.add("active");
+
+        document.querySelectorAll(".nav-btn").forEach(function (btn) {
+          if (btn.getAttribute("data-tab") === tabName) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+
+        window.scrollTo(0, 0);
+      }
+
+      function refreshAllViews() {
+        populateMonthSelector();
+        renderMonthlyOverview();
+        const inspDate = document.getElementById("inspector-date").value || getTodayISO();
+        renderSingleDayMatrix(inspDate);
+        renderLedgerList();
+      }
+
+      // =========================================================================
+      // 14. EVENT WIRING & INITIALIZATION
+      // =========================================================================
+      document.addEventListener("DOMContentLoaded", function () {
+        try {
+          const savedLang = safeGet(LANG_KEY);
+          if (savedLang === "tw" || savedLang === "en") {
+            currentLang = savedLang;
+          }
+
+          loadSchema();
+          loadLedger();
+
+          const today = getTodayISO();
+          const allDates = Object.keys(ledgerData).sort().reverse();
+          const initialInspectDate = allDates.length > 0 ? allDates[0] : today;
+          document.getElementById("inspector-date").value = initialInspectDate;
+
+          applyLanguage();
+          loadExpenseFormForDate(today);
+          loadSalesFormForDate(today);
+
+          // Language Switcher Button
+          document.getElementById("btn-lang-toggle").addEventListener("click", function () {
+            currentLang = currentLang === "en" ? "tw" : "en";
+            safeSet(LANG_KEY, currentLang);
+            applyLanguage();
+          });
+
+          // Bottom Navigation Tabs
+          document.querySelectorAll(".nav-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              switchTab(btn.getAttribute("data-tab"));
+            });
+          });
+
+          // Overview Month Filter
+          document.getElementById("overview-month-select").addEventListener("change", renderMonthlyOverview);
+          document.getElementById("btn-overview-current").addEventListener("click", function () {
+            const ym = getTodayISO().slice(0, 7);
+            document.getElementById("overview-month-select").value = ym;
+            renderMonthlyOverview();
+          });
+
+          // Expense Form Events & Manage Mode
+          document.getElementById("expense-date").addEventListener("change", function (e) {
+            loadExpenseFormForDate(e.target.value || getTodayISO());
+          });
+          document.getElementById("btn-expense-today").addEventListener("click", function () {
+            loadExpenseFormForDate(getTodayISO());
+          });
+          document.getElementById("btn-clear-expense-form").addEventListener("click", clearExpenseFormInputs);
+          document.getElementById("btn-save-expenses").addEventListener("click", saveExpenseForm);
+
+          document.getElementById("btn-toggle-exp-manage").addEventListener("click", function () {
+            expenseManageMode = !expenseManageMode;
+            this.textContent = expenseManageMode ? t("btnDoneManaging") : t("btnManageExp");
+            document.getElementById("exp-manage-banner").style.display = expenseManageMode ? "flex" : "none";
+            buildExpenseFormUI();
+            if (!expenseManageMode) {
+              loadExpenseFormForDate(document.getElementById("expense-date").value || getTodayISO());
+            }
+          });
+
+          document.getElementById("btn-add-exp-category").addEventListener("click", function () {
+            let divOpts = SALES_DIVISIONS.map(function (d) {
+              return '<option value="' + escapeHtml(d.id) + '">' + escapeHtml(divLabel(d)) + '</option>';
+            }).join("");
+            divOpts += '<option value="shared">' + escapeHtml(t("sharedOverheadName")) + '</option>';
+
+            openSchemaModal(
+              t("modalAddCatTitle"),
+              '<div class="field-group"><label>' + escapeHtml(t("fieldCatTwi")) + '</label><input type="text" id="sch-cat-twi" /></div>' +
+              '<div class="field-group"><label>' + escapeHtml(t("fieldCatEn")) + '</label><input type="text" id="sch-cat-en" /></div>' +
+              '<div class="field-group"><label>' + escapeHtml(t("fieldCatLink")) + '</label><select id="sch-cat-div">' + divOpts + '</select></div>',
+              function () {
+                const twi = document.getElementById("sch-cat-twi").value.trim();
+                const en = document.getElementById("sch-cat-en").value.trim();
+                const div = document.getElementById("sch-cat-div").value;
+                if (!twi && !en) { showToast(t("errEnterCat"), "error"); return false; }
+                EXPENSE_CATEGORIES.push({
+                  id: slugifyKey(twi || en, "cat"),
+                  twi: twi || en,
+                  en: en || twi,
+                  division: div,
+                  items: []
+                });
+                saveSchema();
+                buildExpenseFormUI();
+                if (!expenseManageMode) loadExpenseFormForDate(document.getElementById("expense-date").value || getTodayISO());
+                refreshAllViews();
+                showToast(t("toastCatAdded"), "success");
+              }
+            );
+          });
+
+          // Event delegation for Expense accordions, inputs, misc rows & schema edits
+          const expWrapper = document.getElementById("expense-categories-wrapper");
+          expWrapper.addEventListener("click", function (e) {
+            const toggleBtn = e.target.closest("[data-toggle-cat]");
+            if (toggleBtn) {
+              const acc = toggleBtn.closest(".cat-accordion");
+              if (acc) acc.classList.toggle("open");
+              return;
+            }
+            if (e.target.id === "btn-add-misc-row") {
+              addMiscRow("", "");
+              return;
+            }
+            if (e.target.classList.contains("remove-misc-btn")) {
+              const row = e.target.closest(".misc-row");
+              if (row) row.remove();
+              recalcExpenseFormTotals();
+              return;
+            }
+
+            // Add Item to Category
+            const addItemBtn = e.target.closest("[data-add-exp-item]");
+            if (addItemBtn) {
+              const catId = addItemBtn.getAttribute("data-add-exp-item");
+              const cat = EXPENSE_CATEGORIES.find(function (c) { return c.id === catId; });
+              if (!cat) return;
+              openSchemaModal(
+                t("modalAddItemTitleFn")(catLabel(cat)),
+                '<div class="field-group"><label>' + escapeHtml(t("fieldItemTwi")) + '</label><input type="text" id="sch-it-twi" /></div>' +
+                '<div class="field-group"><label>' + escapeHtml(t("fieldItemEn")) + '</label><input type="text" id="sch-it-en" /></div>',
+                function () {
+                  const twi = document.getElementById("sch-it-twi").value.trim();
+                  const en = document.getElementById("sch-it-en").value.trim();
+                  if (!twi && !en) { showToast(t("errEnterItem"), "error"); return false; }
+                  cat.items.push({ key: slugifyKey(twi || en, "item"), twi: twi || en, en: en || twi });
+                  saveSchema();
+                  buildExpenseFormUI();
+                  if (!expenseManageMode) loadExpenseFormForDate(document.getElementById("expense-date").value || getTodayISO());
+                  showToast(t("toastItemAdded"), "success");
+                }
+              );
+              return;
+            }
+
+            // Edit Category
+            const editCatBtn = e.target.closest("[data-edit-exp-cat]");
+            if (editCatBtn) {
+              const catId = editCatBtn.getAttribute("data-edit-exp-cat");
+              const cat = EXPENSE_CATEGORIES.find(function (c) { return c.id === catId; });
+              if (!cat) return;
+              let divOpts = SALES_DIVISIONS.map(function (d) {
+                const sel = d.id === cat.division ? " selected" : "";
+                return '<option value="' + escapeHtml(d.id) + '"' + sel + '>' + escapeHtml(divLabel(d)) + '</option>';
+              }).join("");
+              divOpts += '<option value="shared"' + (cat.division === "shared" ? " selected" : "") + '>' + escapeHtml(t("sharedOverheadName")) + '</option>';
+
+              openSchemaModal(
+                t("modalEditCatTitle"),
+                '<div class="field-group"><label>' + escapeHtml(t("fieldCatTwi")) + '</label><input type="text" id="sch-cat-twi" value="' + escapeHtml(cat.twi) + '" /></div>' +
+                '<div class="field-group"><label>' + escapeHtml(t("fieldCatEn")) + '</label><input type="text" id="sch-cat-en" value="' + escapeHtml(cat.en) + '" /></div>' +
+                '<div class="field-group"><label>' + escapeHtml(t("fieldCatLink")) + '</label><select id="sch-cat-div">' + divOpts + '</select></div>',
+                function () {
+                  const twi = document.getElementById("sch-cat-twi").value.trim();
+                  const en = document.getElementById("sch-cat-en").value.trim();
+                  if (!twi && !en) { showToast(t("errEnterCat"), "error"); return false; }
+                  cat.twi = twi || en;
+                  cat.en = en || twi;
+                  cat.division = document.getElementById("sch-cat-div").value;
+                  saveSchema();
+                  buildExpenseFormUI();
+                  refreshAllViews();
+                  showToast(t("toastCatUpdated"), "success");
+                }
+              );
+              return;
+            }
+
+            // Delete Category
+            const delCatBtn = e.target.closest("[data-del-exp-cat]");
+            if (delCatBtn) {
+              const catId = delCatBtn.getAttribute("data-del-exp-cat");
+              const cat = EXPENSE_CATEGORIES.find(function (c) { return c.id === catId; });
+              if (!cat) return;
+              openConfirm(
+                t("confirmRemoveCatTitle"),
+                t("confirmRemoveCatMsgFn")(catLabel(cat)),
+                function () {
+                  EXPENSE_CATEGORIES = EXPENSE_CATEGORIES.filter(function (c) { return c.id !== catId; });
+                  saveSchema();
+                  buildExpenseFormUI();
+                  refreshAllViews();
+                  showToast(t("toastCatRemoved"), "success");
+                }
+              );
+              return;
+            }
+
+            // Edit Item
+            const editItemBtn = e.target.closest("[data-edit-exp-item]");
+            if (editItemBtn) {
+              const parts = editItemBtn.getAttribute("data-edit-exp-item").split(":");
+              const cat = EXPENSE_CATEGORIES.find(function (c) { return c.id === parts[0]; });
+              const item = cat && cat.items.find(function (it) { return it.key === parts[1]; });
+              if (!item) return;
+              openSchemaModal(
+                t("modalEditItemTitle"),
+                '<div class="field-group"><label>' + escapeHtml(t("fieldItemTwi")) + '</label><input type="text" id="sch-it-twi" value="' + escapeHtml(item.twi) + '" /></div>' +
+                '<div class="field-group"><label>' + escapeHtml(t("fieldItemEn")) + '</label><input type="text" id="sch-it-en" value="' + escapeHtml(item.en) + '" /></div>',
+                function () {
+                  const twi = document.getElementById("sch-it-twi").value.trim();
+                  const en = document.getElementById("sch-it-en").value.trim();
+                  if (!twi && !en) { showToast(t("errEnterItem"), "error"); return false; }
+                  item.twi = twi || en;
+                  item.en = en || twi;
+                  saveSchema();
+                  buildExpenseFormUI();
+                  showToast(t("toastItemUpdated"), "success");
+                }
+              );
+              return;
+            }
+
+            // Delete Item
+            const delItemBtn = e.target.closest("[data-del-exp-item]");
+            if (delItemBtn) {
+              const parts = delItemBtn.getAttribute("data-del-exp-item").split(":");
+              const cat = EXPENSE_CATEGORIES.find(function (c) { return c.id === parts[0]; });
+              const item = cat && cat.items.find(function (it) { return it.key === parts[1]; });
+              if (!item) return;
+              openConfirm(
+                t("confirmRemoveItemTitle"),
+                t("confirmRemoveItemMsgFn")(itemLabel(item), catLabel(cat)),
+                function () {
+                  cat.items = cat.items.filter(function (it) { return it.key !== parts[1]; });
+                  saveSchema();
+                  buildExpenseFormUI();
+                  showToast(t("toastItemRemoved"), "success");
+                }
+              );
+            }
+          });
+          expWrapper.addEventListener("input", recalcExpenseFormTotals);
+
+          // Sales Form Events & Manage Mode
+          document.getElementById("sales-date").addEventListener("change", function (e) {
+            loadSalesFormForDate(e.target.value || getTodayISO());
+          });
+          document.getElementById("btn-sales-today").addEventListener("click", function () {
+            loadSalesFormForDate(getTodayISO());
+          });
+          document.getElementById("btn-clear-sales-form").addEventListener("click", clearSalesFormInputs);
+          document.getElementById("btn-save-sales").addEventListener("click", saveSalesForm);
+
+          document.getElementById("btn-toggle-sales-manage").addEventListener("click", function () {
+            salesManageMode = !salesManageMode;
+            this.textContent = salesManageMode ? t("btnDoneManaging") : t("btnManageSales");
+            document.getElementById("sales-manage-banner").style.display = salesManageMode ? "flex" : "none";
+            buildSalesFormUI();
+            if (!salesManageMode) {
+              loadSalesFormForDate(document.getElementById("sales-date").value || getTodayISO());
+            }
+          });
+
+          document.getElementById("btn-add-sales-division").addEventListener("click", function () {
+            openSchemaModal(
+              t("modalAddDivTitle"),
+              '<div class="field-group"><label>' + escapeHtml(t("fieldDivTitle")) + '</label><input type="text" id="sch-div-title" /></div>' +
+              '<div class="field-group"><label>' + escapeHtml(t("fieldFirstAtt")) + '</label><input type="text" id="sch-div-att" /></div>',
+              function () {
+                const title = document.getElementById("sch-div-title").value.trim();
+                const attLabel = document.getElementById("sch-div-att").value.trim() || "Counter";
+                if (!title) { showToast(t("errEnterDiv"), "error"); return false; }
+                SALES_DIVISIONS.push({
+                  id: slugifyKey(title, "div"),
+                  title: title,
+                  titleEn: title,
+                  titleTw: title,
+                  attendants: [{ key: slugifyKey(attLabel, "att"), label: attLabel }]
+                });
+                saveSchema();
+                buildSalesFormUI();
+                if (!salesManageMode) loadSalesFormForDate(document.getElementById("sales-date").value || getTodayISO());
+                refreshAllViews();
+                showToast(t("toastDivAdded"), "success");
+              }
+            );
+          });
+
+          const salesWrapper = document.getElementById("sales-sections-wrapper");
+          salesWrapper.addEventListener("click", function (e) {
+            const addAttBtn = e.target.closest("[data-add-att]");
+            if (addAttBtn) {
+              const divId = addAttBtn.getAttribute("data-add-att");
+              const div = SALES_DIVISIONS.find(function (d) { return d.id === divId; });
+              if (!div) return;
+              openSchemaModal(
+                t("modalAddAttTitleFn")(divLabel(div)),
+                '<div class="field-group"><label>' + escapeHtml(t("fieldAttLabel")) + '</label><input type="text" id="sch-att-label" /></div>',
+                function () {
+                  const lbl = document.getElementById("sch-att-label").value.trim();
+                  if (!lbl) { showToast(t("errEnterAtt"), "error"); return false; }
+                  div.attendants.push({ key: slugifyKey(lbl, "att"), label: lbl });
+                  saveSchema();
+                  buildSalesFormUI();
+                  if (!salesManageMode) loadSalesFormForDate(document.getElementById("sales-date").value || getTodayISO());
+                  showToast(t("toastAttAdded"), "success");
+                }
+              );
+              return;
+            }
+
+            const editDivBtn = e.target.closest("[data-edit-sales-div]");
+            if (editDivBtn) {
+              const divId = editDivBtn.getAttribute("data-edit-sales-div");
+              const div = SALES_DIVISIONS.find(function (d) { return d.id === divId; });
+              if (!div) return;
+              openSchemaModal(
+                t("modalEditDivTitle"),
+                '<div class="field-group"><label>' + escapeHtml(t("fieldDivTitle")) + '</label><input type="text" id="sch-div-title" value="' + escapeHtml(divLabel(div)) + '" /></div>',
+                function () {
+                  const title = document.getElementById("sch-div-title").value.trim();
+                  if (!title) { showToast(t("errEnterDiv"), "error"); return false; }
+                  div.title = title;
+                  div.titleEn = title;
+                  div.titleTw = title;
+                  saveSchema();
+                  buildSalesFormUI();
+                  refreshAllViews();
+                  showToast(t("toastDivUpdated"), "success");
+                }
+              );
+              return;
+            }
+
+            const delDivBtn = e.target.closest("[data-del-sales-div]");
+            if (delDivBtn) {
+              const divId = delDivBtn.getAttribute("data-del-sales-div");
+              const div = SALES_DIVISIONS.find(function (d) { return d.id === divId; });
+              if (!div) return;
+              openConfirm(
+                t("confirmRemoveDivTitle"),
+                t("confirmRemoveDivMsgFn")(divLabel(div)),
+                function () {
+                  SALES_DIVISIONS = SALES_DIVISIONS.filter(function (d) { return d.id !== divId; });
+                  saveSchema();
+                  buildSalesFormUI();
+                  refreshAllViews();
+                  showToast(t("toastDivRemoved"), "success");
+                }
+              );
+              return;
+            }
+
+            const editAttBtn = e.target.closest("[data-edit-att]");
+            if (editAttBtn) {
+              const parts = editAttBtn.getAttribute("data-edit-att").split(":");
+              const div = SALES_DIVISIONS.find(function (d) { return d.id === parts[0]; });
+              const att = div && div.attendants.find(function (a) { return a.key === parts[1]; });
+              if (!att) return;
+              const cleanName = String(att.label || "").replace(/\s*\((Cash|Sika Nsa)\)\s*$/i, "").trim();
+              openSchemaModal(
+                t("modalEditAttTitle"),
+                '<div class="field-group"><label>' + escapeHtml(t("fieldAttLabel")) + '</label><input type="text" id="sch-att-label" value="' + escapeHtml(cleanName) + '" /></div>',
+                function () {
+                  const lbl = document.getElementById("sch-att-label").value.trim();
+                  if (!lbl) { showToast(t("errEnterAtt"), "error"); return false; }
+                  att.label = lbl;
+                  saveSchema();
+                  buildSalesFormUI();
+                  showToast(t("toastAttUpdated"), "success");
+                }
+              );
+              return;
+            }
+
+            const delAttBtn = e.target.closest("[data-del-att]");
+            if (delAttBtn) {
+              const parts = delAttBtn.getAttribute("data-del-att").split(":");
+              const div = SALES_DIVISIONS.find(function (d) { return d.id === parts[0]; });
+              const att = div && div.attendants.find(function (a) { return a.key === parts[1]; });
+              if (!att) return;
+              openConfirm(
+                t("confirmRemoveAttTitle"),
+                t("confirmRemoveAttMsgFn")(att.label, divLabel(div)),
+                function () {
+                  div.attendants = div.attendants.filter(function (a) { return a.key !== parts[1]; });
+                  saveSchema();
+                  buildSalesFormUI();
+                  showToast(t("toastAttRemoved"), "success");
+                }
+              );
+            }
+          });
+          salesWrapper.addEventListener("input", recalcSalesFormTotals);
+
+          // Daily Matrix & Ledger Events
+          document.getElementById("inspector-date").addEventListener("change", function (e) {
+            renderSingleDayMatrix(e.target.value || getTodayISO());
+          });
+          document.getElementById("btn-inspector-today").addEventListener("click", function () {
+            renderSingleDayMatrix(getTodayISO());
+          });
+          document.getElementById("ledger-search").addEventListener("input", renderLedgerList);
+
+          document.getElementById("ledger-list-container").addEventListener("click", function (e) {
+            const btn = e.target.closest("button[data-action]");
+            if (!btn) return;
+            const action = btn.getAttribute("data-action");
+            const dateStr = btn.getAttribute("data-date");
+            if (!dateStr) return;
+
+            if (action === "receipt") {
+              openReceiptModal(dateStr);
+            } else if (action === "edit-exp") {
+              expenseManageMode = false;
+              document.getElementById("btn-toggle-exp-manage").textContent = t("btnManageExp");
+              document.getElementById("exp-manage-banner").style.display = "none";
+              buildExpenseFormUI();
+              loadExpenseFormForDate(dateStr);
+              switchTab("expenses");
+              showToast(t("toastLoadedExpFn")(formatDisplayDate(dateStr)), "success");
+            } else if (action === "edit-sales") {
+              salesManageMode = false;
+              document.getElementById("btn-toggle-sales-manage").textContent = t("btnManageSales");
+              document.getElementById("sales-manage-banner").style.display = "none";
+              buildSalesFormUI();
+              loadSalesFormForDate(dateStr);
+              switchTab("sales");
+              showToast(t("toastLoadedSalesFn")(formatDisplayDate(dateStr)), "success");
+            } else if (action === "delete") {
+              openConfirm(
+                t("confirmDeleteTitle"),
+                t("confirmDeleteMsgFn")(formatDisplayDate(dateStr)),
+                function () {
+                  delete ledgerData[dateStr];
+                  saveLedger();
+                  refreshAllViews();
+                  showToast(t("toastDeletedFn")(formatDisplayDate(dateStr)), "success");
+                }
+              );
+            }
+          });
+
+          // Receipt Modal Close
+          document.getElementById("btn-close-receipt").addEventListener("click", function () {
+            document.getElementById("receipt-modal").classList.remove("open");
+          });
+
+          // Confirm Modal Buttons
+          document.getElementById("btn-confirm-cancel").addEventListener("click", closeConfirm);
+          document.getElementById("btn-confirm-ok").addEventListener("click", function () {
+            const cb = pendingConfirmCallback;
+            closeConfirm();
+            if (typeof cb === "function") cb();
+          });
+
+          // Schema Modal Buttons
+          document.getElementById("btn-schema-cancel").addEventListener("click", closeSchemaModal);
+          document.getElementById("btn-schema-save").addEventListener("click", function () {
+            if (typeof pendingSchemaSave === "function") {
+              const res = pendingSchemaSave();
+              if (res === false) return;
+            }
+            closeSchemaModal();
+          });
+
+          // Native File Backup & Restore Buttons
+          document.getElementById("btn-export-backup").addEventListener("click", function () {
+            const fileName = "adwuma_akontaabu_" + getTodayISO() + ".json";
+            const payload = buildFullBackupPayload();
+
+            if (window.AndroidBridge && typeof window.AndroidBridge.saveBackupFile === "function") {
+              window.AndroidBridge.saveBackupFile(fileName, payload);
+            } else {
+              const blob = new Blob([payload], { type: "application/json" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = fileName;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+              showToast(t("toastDownloadedFn")(fileName), "success");
+            }
+          });
+
+          const browserFileInput = document.getElementById("browser-file-input");
+          document.getElementById("btn-open-restore").addEventListener("click", function () {
+            if (window.AndroidBridge && typeof window.AndroidBridge.openBackupFile === "function") {
+              window.AndroidBridge.openBackupFile();
+            } else {
+              browserFileInput.value = "";
+              browserFileInput.click();
+            }
+          });
+
+          browserFileInput.addEventListener("change", function (e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              try {
+                applyRestoredBackupJson(String(ev.target.result || ""));
+              } catch (err) {
+                showToast(t("toastBackupReadError") + err.message, "error");
+              }
+            };
+            reader.readAsText(file);
+          });
+
+          document.getElementById("btn-load-sample").addEventListener("click", function () {
+            openConfirm(
+              t("confirmSampleTitle"),
+              t("confirmSampleMsg"),
+              function () {
+                const samples = getDefaultSampleData();
+                Object.keys(samples).forEach(function (k) {
+                  ledgerData[k] = samples[k];
+                });
+                saveLedger();
+                refreshAllViews();
+                loadExpenseFormForDate(document.getElementById("expense-date").value || getTodayISO());
+                loadSalesFormForDate(document.getElementById("sales-date").value || getTodayISO());
+                showToast(t("toastSampleLoaded"), "success");
+              }
+            );
+          });
+
+          document.getElementById("btn-clear-all").addEventListener("click", function () {
+            openConfirm(
+              t("confirmClearTitle"),
+              t("confirmClearMsg"),
+              function () {
+                ledgerData = {};
+                saveLedger();
+                refreshAllViews();
+                clearExpenseFormInputs();
+                clearSalesFormInputs();
+                showToast(t("toastAllCleared"), "success");
+              }
+            );
+          });
+        } catch (initErr) {
+          showToast("Startup note: " + initErr.message, "error");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
